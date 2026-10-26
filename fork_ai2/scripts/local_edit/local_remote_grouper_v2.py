@@ -133,6 +133,59 @@ def lorentz_distance(x: torch.Tensor, y: torch.Tensor, c: torch.Tensor, eps: flo
 # 远程邻居选择器
 # ============================================================================
 
+def stk_soft_topk(scores, k, delta=1e-3):
+    """ST_k 软权重（NeurIPS 2024，learned scorer 的可微 top-k）。
+
+    w_i = SReLU'(s_i - λ) = 0.5 * (1 + (s_i-λ)/sqrt((s_i-λ)^2 + δ^2))
+    λ = 第 k 大元素（非可微 kthvalue + detach，每次 forward 重算），Σw ≈ k。
+    Codex 复审：λ 不是可训练参数；δ 需与 score 尺度匹配（先归一化 scorer 分数）。
+    """
+    lam = scores.detach().kthvalue(scores.shape[-1] - k + 1, dim=-1, keepdim=True).values
+    x = scores - lam
+    return 0.5 * (1 + x / torch.sqrt(x * x + delta * delta))
+
+
+def gumbel_ste_topk(scores, k, tau=1.0):
+    """STE + Gumbel-softmax（学长推荐，learned scorer 可微 top-k 备选）。
+
+    前向：硬 top-k one-hot（质量集中精确，Σw=k）；反向：Gumbel-softmax 软梯度
+    （稠密，所有点都有梯度，scorer 学得快，解决 ST_k 稀疏梯度冷启动慢的问题）。
+    """
+    topk = torch.topk(scores, k, dim=-1).indices  # [B,S,k]
+    hard = torch.zeros_like(scores).scatter_(-1, topk, 1.0)  # 前向硬 one-hot
+    gumbel = -torch.log(-torch.log(torch.rand_like(scores).clamp(min=1e-8)))
+    soft = torch.softmax((scores + gumbel) / tau, dim=-1) * k  # 反向稠密梯度
+    return hard - soft.detach() + soft
+
+
+def lapsum_soft_topk(scores, k, alpha=0.5):
+    """LapSum 软 top-k（LapSum 2503.06242）：拉普拉斯 CDF 软选择，Σp=k 精确。
+
+    p_i = F((s_i − threshold)/α)，F 标准拉普拉斯 CDF；threshold 是 F-Sum(x)=n−k 的解
+    （第 k 大元素的平滑近似），二分搜索求逆。Σp=k 精确、全可微、确定性（无噪声）。
+    相比 Gumbel STE（前向 one-hot 近似）和 ST_k（稀疏梯度），LapSum 是最优：精确+稠密+确定。
+    """
+    n = scores.shape[-1]
+
+    def laplace_cdf(x):
+        x = torch.clamp(x, -30, 30)  # 防 exp 溢出
+        return torch.where(x < 0, 0.5 * torch.exp(x), 1 - 0.5 * torch.exp(-x))
+
+    with torch.no_grad():
+        # 二分求 threshold 放 no_grad：只保留 p_i 的对角梯度 ∂p_i/∂s_i（Codex P1），
+        # 避免 40 层二分 autograd 图 + τ 随 score 移动的二阶梯度。
+        lo = scores.min(dim=-1, keepdim=True).values - 5 * alpha
+        hi = scores.max(dim=-1, keepdim=True).values + 5 * alpha
+        target = n - k  # 第 k 大 = 第 (n-k) 小
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            fsum = laplace_cdf((mid - scores) / alpha).sum(dim=-1, keepdim=True)
+            hi = torch.where(fsum > target, mid, hi)
+            lo = torch.where(fsum <= target, mid, lo)
+        threshold = (lo + hi) / 2
+    return laplace_cdf((scores - threshold) / alpha)
+
+
 class RemoteSelector(nn.Module):
     """远程邻居选择器（第一版：特征距离 top-k，不做 learned scorer）。
 
@@ -165,7 +218,11 @@ class RemoteSelector(nn.Module):
                  # ==== G16 六处理分派（2026-10-15, Codex 审查版）====
                  g16_treatment: str = "",
                  stage_idx: int = 0,
-                 rng_seed: int = 42):
+                 rng_seed: int = 42,
+                 # ==== learned scorer（core idea 1，2026-10-24 Codex 复审）====
+                 channel: int = 64,
+                 learned_M: int = 256,
+                 learned_delta: float = 1e-3):
         """
         Args:
             remote_g: 每个中心点选取的远程邻居数 G
@@ -211,10 +268,10 @@ class RemoteSelector(nn.Module):
         # 显式拦截。合法组合：hyp_far 才允许 use_hyperbolic；
         # rp1_scorer 才允许 use_rp1_selector；空 treatment 不受任何限制。
         if g16_treatment:
-            if use_hyperbolic and g16_treatment != 'hyp_far':
+            if use_hyperbolic and g16_treatment not in ('hyp_far', 'hyp_near'):
                 raise ValueError(
                     f"g16_treatment='{g16_treatment}' 与 use_hyperbolic_selector=True "
-                    f"冲突：六处理必须纯净——只有 hyp_far 走双曲选点。"
+                    f"冲突：六处理必须纯净——只有 hyp_far/hyp_near 走双曲选点。"
                     f"请去掉 --use_hyperbolic_selector。")
             if use_rp1_selector and g16_treatment != 'rp1_scorer':
                 raise ValueError(
@@ -226,7 +283,7 @@ class RemoteSelector(nn.Module):
         # 注册在 L252 检查构造参数 use_hyperbolic，导致 self.use_hyperbolic
         # 虽被覆写为 True 但 c 没注册（AttributeError: no attribute 'c'）。
         # 修法: g16_treatment 的 use_hyperbolic 映射在这里（最早处）完成。
-        if g16_treatment == 'hyp_far':
+        if g16_treatment in ('hyp_far', 'hyp_near'):
             use_hyperbolic = True  # 覆写构造参数——buffer 注册将看到 True
             if hyperbolic_type.lower() == 'poincare':
                 hyperbolic_type = 'lorentz'  # v3.1 推荐（数值稳定）
@@ -236,6 +293,8 @@ class RemoteSelector(nn.Module):
         # RP1 空间新颖性选择器（消融实验）
         self.use_rp1_selector = use_rp1_selector
         self.rp1_lambda = rp1_lambda
+        # cosine 相似度选点（cosine_near treatment，学长 Global Feature-KNN 口径）
+        self.use_cosine = False
         # 远程点选择模式：topk / greedy_div / random / spatial_uniform
         assert selector_mode in ("topk", "greedy_div", "random", "spatial_uniform"), \
             f"selector_mode must be one of 'topk'/'greedy_div'/'random'/'spatial_uniform', got {selector_mode}"
@@ -243,7 +302,7 @@ class RemoteSelector(nn.Module):
         self.div_lambda = div_lambda
         # ==== G16 六处理分派状态（空 treatment = 原行为完全不动）====
         # 六处理显式名（Codex 清单#1）: random / spatial_fixed / euc_far /
-        # euc_near / hyp_far / rp1_scorer。非空时激活分派+缓存生产。
+        # euc_near / hyp_far / hyp_near / rp1_scorer。非空时激活分派+缓存生产。
         self.g16_treatment = g16_treatment
         self.stage_idx = stage_idx
         # RNG 隔离（Codex 清单#4）: 每实例独立 Generator，
@@ -266,16 +325,174 @@ class RemoteSelector(nn.Module):
                 self.selector_mode = 'topk'
                 # use_hyperbolic/hyperbolic_type 已在 __init__ 开头映射
                 # （P0-1: buffer 注册之前——否则 c 不注册）
+            elif _t == 'hyp_near':
+                self.selector_mode = 'topk'   # near_mode 在 forward 翻方向（双曲最近）
             elif _t == 'rp1_scorer':
                 self.selector_mode = 'topk'
                 self.use_rp1_selector = True        # 特征距离+λ×空间新颖性
+            elif _t == 'cosine_near':
+                # cosine 相似度选点（学长之前 Global Feature-KNN 口径：特征方向相关，
+                # 非欧氏距离）。cosine 越大=越相似，largest=True 选最高。
+                self.selector_mode = 'topk'
+                self.use_cosine = True
+            elif _t == 'learned':
+                # 可学习远程选点（core idea 1）：无偏候选池 + 可学习 scorer + ST_k 软 top-k。
+                # 打分走 candidate−centroid + novelty 标量（Codex P0-2：平移不变 + 保空间信号）。
+                self.selector_mode = 'topk'
+                self.learned_M = learned_M
+                self.learned_delta = learned_delta
+                self.learned_scorer = nn.Sequential(
+                    nn.Linear(channel + 1, channel),
+                    nn.GELU(),
+                    nn.Linear(channel, 1))
+            elif _t == 'learned_v2':
+                # 可学习远程选点 v2：打分器与信号都换，候选池/M/RNG/软 top-k 与 v1 全同
+                # （保证 learned vs learned_v2 只差 scorer+signal，可直接归因）。
+                # 1) GAT 式 center-candidate 交互（GF-Core 2509.16639 Eq.1）：
+                #    e = LeakyReLU(a_c·W_c·centroid + a_n·W_n·candidate)。
+                #    注意这是 GAT 的**泛化双线性形式**：原文用共享 W，这里用
+                #    独立的 W_c/W_n（center 与 candidate 语义不同，不共享更贴合）。
+                #    显式建模两点交互，而非只吃位移差值。
+                # 2) 4 路标量信号：cosine 相似度（学长 Global Feature-KNN 有效度量）、
+                #    XY 距离、时间跨度、事件密度（POLED/EventFlash：密集=运动=重要）。
+                # 3) 位移 MLP 支路保留（能表达 cosine 近邻这类度量），两路相加。
+                self.selector_mode = 'topk'
+                self.learned_M = learned_M
+                self.learned_delta = learned_delta
+                self.v2_Wc = nn.Linear(channel, channel, bias=False)
+                self.v2_Wn = nn.Linear(channel, channel, bias=False)
+                self.v2_a_c = nn.Linear(channel, 1, bias=False)
+                self.v2_a_n = nn.Linear(channel, 1, bias=False)
+                self.v2_mlp = nn.Sequential(
+                    nn.Linear(channel + 4, channel),
+                    nn.GELU(),
+                    nn.Linear(channel, 1))
             else:
                 raise ValueError(
                     f"g16_treatment 未知: '{_t}'（合法值: random/spatial_fixed/"
-                    f"euc_far/euc_near/hyp_far/rp1_scorer，空串=原行为）")
+                    f"euc_far/euc_near/hyp_far/hyp_near/rp1_scorer/cosine_near/"
+                    f"learned/learned_v2，空串=原行为）")
         if use_hyperbolic:
             # 曲率作为 buffer（选点只需固定几何空间，不参与优化）
             self.register_buffer("c", torch.tensor(curvature_init))
+
+    def _learned_select(self, centroid_feat, all_feat, local_idx, all_xyz, B, S, C, N, G):
+        """learned scorer：无偏候选池 + 可学习 scorer + ST_k 软 top-k（core idea 1）。
+
+        返回 (w, cand_idx)：w [B, S, M] 软权重（Σw≈G，可微），cand_idx [B, S, M] 候选索引。
+        训练用软权重加权聚合（梯度回流 scorer），推理硬 top-k。
+        Codex 复审（2026-10-24）：M=256、每中心点独立采样、per-epoch 重采（RNG 固定 seed）、
+        scorer 输入 candidate−centroid + novelty 标量。
+        """
+        M = self.learned_M
+        K = local_idx.shape[-1]
+        _g16_rng = self._g16_rng_inst
+        # 1. 无偏采样候选（no_grad：离散采样不产生梯度），多采 K 缓冲排除 local
+        with torch.no_grad():
+            cand = torch.randint(0, N, (B, S, M + K), device=all_feat.device, generator=_g16_rng)
+            is_local = (cand.unsqueeze(-1) == local_idx.unsqueeze(-2)).any(-1)  # [B,S,M+K]
+            cand = cand.masked_fill(is_local, N)  # local 标 N（越界值，排最后）
+            cand_idx = cand.sort(dim=-1).values[..., :M]  # 取前 M 个非 local
+        # 2. scorer 打分（可微，在 no_grad 外）
+        cand_feat = index_points(all_feat, cand_idx)  # [B, S, M, C]
+        diff = cand_feat - centroid_feat.unsqueeze(-2)  # candidate−centroid [B,S,M,C]
+        cand_xy = index_points(all_xyz, cand_idx)[..., 1:3]  # [B,S,M,2] XY
+        local_xy = index_points(all_xyz, local_idx)[..., 1:3]  # [B,S,K,2] XY
+        novelty = self._spatial_novelty(cand_xy, local_xy)  # [B,S,M]
+        scorer_in = torch.cat([diff, novelty.unsqueeze(-1)], dim=-1)  # [B,S,M,C+1]
+        scores = self.learned_scorer(scorer_in).squeeze(-1)  # [B,S,M]
+        # 3. LapSum 软 top-k（Σp=k 精确 + 稠密梯度 + 确定性，优于 Gumbel STE/ST_k）
+        w = lapsum_soft_topk(scores, G, alpha=0.5)  # [B,S,M]，Σw=k 精确
+        return w, cand_idx
+
+    @staticmethod
+    def _voxel_density(xyz: torch.Tensor, bins: int = 16) -> torch.Tensor:
+        """逐事件密度 = 体素内事件数的 log1p（POLED/EventFlash 启发）。
+
+        事件密集处对应运动/变化剧烈，更值得作为远程点。坐标量纲不限：
+        每维按 min-max 归一到 [0,1) 再分格，避免 t 与 x,y 尺度不同导致分格失真。
+
+        Args:
+            xyz: [B, N, 3]（t, x, y）
+        Returns:
+            density: [B, N]，log1p(所在体素事件数)，越密集越大
+        """
+        with torch.no_grad():
+            lo = xyz.amin(dim=1, keepdim=True)                       # [B,1,3]
+            hi = xyz.amax(dim=1, keepdim=True)
+            span = (hi - lo).clamp(min=1e-6)
+            q = ((xyz - lo) / span * bins).floor_().clamp_(0, bins - 1).long()  # [B,N,3]
+            key = (q[..., 0] * bins + q[..., 1]) * bins + q[..., 2]  # [B,N]，bins^3 个体素
+            counts = torch.zeros(xyz.shape[0], bins ** 3,
+                                 device=xyz.device, dtype=torch.float32)
+            counts.scatter_add_(1, key, torch.ones_like(key, dtype=torch.float32))
+            return torch.log1p(counts.gather(1, key)).to(xyz.dtype)  # [B,N]
+
+    def _learned_v2_select(self, centroid_feat, all_feat, local_idx, all_xyz,
+                           center_xyz, B, S, C, N, G):
+        """learned scorer v2：GAT 式交互 + 4 路信号（候选池与 v1 全同）。
+
+        返回 (w, cand_idx)，语义同 _learned_select。
+
+        Args:
+            center_xyz: [B, S, 3] 中心点坐标（grouper 层用 fps_idx 取的准确值）。
+                learned_v2 下**必填**：缺失时直接报错，不静默退化为局部邻居均值
+                （Codex P1：静默兜底会让"中心点取错"这类接线错误无声通过）。
+        """
+        if center_xyz is None:
+            raise ValueError(
+                "g16_treatment='learned_v2' 需要 center_xyz（[B,S,3] 中心点坐标）；"
+                "LocalRemoteGrouper 会用 fps_idx 传入，直接调用 selector 时须显式提供")
+        M = self.learned_M
+        K = local_idx.shape[-1]
+        # 1. 候选池：与 v1 完全一致（同一 RNG、同一 M、同样排除 local）
+        with torch.no_grad():
+            cand = torch.randint(0, N, (B, S, M + K), device=all_feat.device,
+                                 generator=self._g16_rng_inst)
+            is_local = (cand.unsqueeze(-1) == local_idx.unsqueeze(-2)).any(-1)
+            cand = cand.masked_fill(is_local, N)
+            cand_idx = cand.sort(dim=-1).values[..., :M]
+
+        cand_feat = index_points(all_feat, cand_idx)                 # [B,S,M,C]
+        cand_xyz = index_points(all_xyz, cand_idx)                   # [B,S,M,3]
+        center_xyz = center_xyz.unsqueeze(-2)                        # [B,S,1,3]
+
+        # 2. 四路信号。距离/密度按各中心点的候选池做 z-score：
+        #    信号只提供"相对排序"，避免 t 未归一化时量级压过其余三路。
+        def _z(x):
+            return (x - x.mean(dim=-1, keepdim=True)) / \
+                (x.std(dim=-1, keepdim=True) + 1e-3)
+
+        cos_sim = (F.normalize(centroid_feat, dim=-1).unsqueeze(-2) *
+                   F.normalize(cand_feat, dim=-1)).sum(-1)           # [B,S,M]
+        d_xy = _z(torch.norm(cand_xyz[..., 1:3] - center_xyz[..., 1:3], dim=-1))
+        d_t = _z((cand_xyz[..., 0] - center_xyz[..., 0]).abs())
+        dens = index_points(self._voxel_density(all_xyz).unsqueeze(-1),
+                            cand_idx).squeeze(-1)                    # [B,S,M]
+        dens = _z(dens)
+
+        # 3. GAT 式交互项：e = LeakyReLU(a_c·W_c·centroid + a_n·W_n·candidate)
+        #    （a^T[Wh_i‖Wh_j] 的等价分解；LeakyReLU 作用在标量上，与 GAT 一致）
+        e = self.v2_a_c(self.v2_Wc(centroid_feat)).unsqueeze(-2) + \
+            self.v2_a_n(self.v2_Wn(cand_feat))                       # [B,S,M,1]
+        att = F.leaky_relu(e, 0.2).squeeze(-1)                       # [B,S,M]
+
+        # 4. 位移 MLP 支路（保留显式差值，能表达 cosine 近邻这类度量）
+        mlp_in = torch.cat([
+            cand_feat - centroid_feat.unsqueeze(-2),
+            cos_sim.unsqueeze(-1), d_xy.unsqueeze(-1),
+            d_t.unsqueeze(-1), dens.unsqueeze(-1)], dim=-1)          # [B,S,M,C+4]
+        scores = att + self.v2_mlp(mlp_in).squeeze(-1)               # [B,S,M]
+
+        # 5. 软 top-k：与 v1 同款 LapSum（Σw=k 精确 + 稠密梯度 + 确定性）
+        w = lapsum_soft_topk(scores, G, alpha=0.5)
+        return w, cand_idx
+
+    def _cosine_sim(self, centroid: torch.Tensor, points: torch.Tensor) -> torch.Tensor:
+        """cosine 相似度：centroid [B,S,C] × points [B,c,C] → [B,S,c]（越大越相似）。"""
+        c = F.normalize(centroid, dim=-1)          # [B,S,C]
+        p = F.normalize(points, dim=-1)            # [B,c,C]
+        return torch.bmm(c, p.transpose(-1, -2))   # [B,S,c]
 
     def _hyp_dist_chunk(self, centroid: torch.Tensor, points: torch.Tensor) -> torch.Tensor:
         """分块双曲距离计算。
@@ -461,7 +678,8 @@ class RemoteSelector(nn.Module):
     def forward(self, centroid_feat: torch.Tensor, all_feat: torch.Tensor,
                 local_idx: torch.Tensor,
                 global_anchor: torch.Tensor | None = None,
-                all_xyz: torch.Tensor | None = None) -> torch.Tensor:
+                all_xyz: torch.Tensor | None = None,
+                center_xyz: torch.Tensor | None = None) -> torch.Tensor:
         """
         Args:
             centroid_feat: [B, S, C] 中心点特征
@@ -469,9 +687,12 @@ class RemoteSelector(nn.Module):
             local_idx: [B, S, K] 局部邻居索引（待排除）
             global_anchor: [B, S, C] 或 None。全局吸收节点特征（PVAG 启发）；
                 非 None 时混合距离 = 到中心点距离 + anchor_lambda * 到锚点距离。
-            all_xyz: [B, N, 3] 或 None。全部点的空间坐标（x, y, t），
+            all_xyz: [B, N, 3] 或 None。全部点的空间坐标（t, x, y），
                 仅 use_rp1_selector=True 时用于计算空间新颖性（RP1），
                 或 selector_mode="spatial_uniform" 时用于 x,y 网格采样。
+            center_xyz: [B, S, 3] 或 None。中心点自身坐标，仅 learned_v2 使用
+                （时间跨度/XY 距离信号）；learned_v2 下必填，缺失直接报错，
+                其余 treatment 忽略此参数。
         Returns:
             remote_idx: [B, S, G] 远程邻居索引（沿 G 维升序）
         """
@@ -481,7 +702,11 @@ class RemoteSelector(nn.Module):
         # ==== G16 分派激活（空 treatment 时全部跳过,原行为不动）====
         g16_on = bool(getattr(self, 'g16_treatment', ''))
         # euc_near: 方向翻转一行（原文 KNN 语义,Codex 清单#5）
-        near_mode = g16_on and self.g16_treatment == 'euc_near'
+        # near_mode 只含 euc_near/hyp_near（距离语义：near=largest=False 选最小）。
+        # 注意：cosine_near 语义也是"near"（选最相似），但 cosine 相似度越大越相似，
+        # 方向是 largest=True，与 euc/hyp 相反——所以 cosine_near 必须保持不在此元组内，
+        # 否则 largest 翻反会静默选"最不相似"（Codex P2：防误加）。
+        near_mode = g16_on and self.g16_treatment in ('euc_near', 'hyp_near')
         # Codex 第三轮 P0-2 修复：惰性创建一次、持续复用同一 generator——
         # 不再每次 forward 新建 + manual_seed（那会把随机基线变成逐调用
         # 固定，同输入两次调用结果相同，统计语义被破坏）。实例级属性
@@ -524,6 +749,14 @@ class RemoteSelector(nn.Module):
         if global_anchor is not None:
             if global_anchor.dim() == 1:
                 global_anchor = global_anchor.unsqueeze(0).unsqueeze(0).expand(B, S, -1)
+        # ==== learned scorer 分支（core idea 1）：无偏池 + scorer + ST_k 软 top-k ====
+        if g16_on and self.g16_treatment in ('learned', 'learned_v2'):
+            if self.g16_treatment == 'learned_v2':
+                return self._learned_v2_select(
+                    centroid_feat, all_feat, local_idx, all_xyz,
+                    center_xyz, B, S, C, N, G)
+            return self._learned_select(centroid_feat, all_feat, local_idx, all_xyz,
+                                        B, S, C, N, G)
         # 选择只产生离散索引，无需梯度；no_grad 避免距离矩阵挂计算图浪费显存
         with torch.no_grad():
             topk_list = []
@@ -547,7 +780,9 @@ class RemoteSelector(nn.Module):
                     chunk_rand = self._exclude_local(chunk_rand, local_idx, start)
                     topk_list.append(chunk_rand.topk(k, dim=-1)[1] + start)
                     continue
-                if self.use_hyperbolic:
+                if self.use_cosine:
+                    chunk_dist = self._cosine_sim(centroid_feat, all_feat[:, start:end, :])
+                elif self.use_hyperbolic:
                     chunk_dist = self._hyp_dist_chunk(
                         centroid_feat, all_feat[:, start:end, :])
                 else:
@@ -560,7 +795,11 @@ class RemoteSelector(nn.Module):
                     # 最小欧氏距离 [B,S,c]
                     chunk_novelty = self._spatial_novelty(
                         all_xyz[:, start:end, _xyz_cols].unsqueeze(1), local_nxyz)  # [B, S, c]
-                    chunk_dist = chunk_dist + self.rp1_lambda * chunk_novelty
+                    # RP1 原文语义：好远程点 = 特征相关（最近）+ 空间远程（新颖）。
+                    # feature 项取负（距离小=相似=得分高），novelty 保持正（远=好）。
+                    # 方向修复 2026-10-23：原 chunk_dist 取正=选"最不相似"，与
+                    # 原文 Global Feature-KNN（特征最近）相反，已翻负。
+                    chunk_dist = -chunk_dist + self.rp1_lambda * chunk_novelty
                 if global_anchor is not None:
                     # PVAG 式全局吸收：混合"到中心点"与"到全局锚点"的距离
                     if self.use_hyperbolic:
@@ -605,7 +844,12 @@ class RemoteSelector(nn.Module):
                 return _ri.sort(dim=-1)[0]
             # 候选并集上重算距离，取全局 top-G（topk / greedy_div 原有逻辑）
             cand_points = index_points(all_feat, cand_idx)  # [B, S, n_chunks*G, C]
-            if self.use_hyperbolic:
+            if self.use_cosine:
+                # cosine 相似度：cand_points [B,S,M,C] × centroid [B,S,1,C] → [B,S,M]
+                c = F.normalize(centroid_feat, dim=-1).unsqueeze(-2)   # [B,S,1,C]
+                p = F.normalize(cand_points, dim=-1)                  # [B,S,M,C]
+                cand_dist = (c * p).sum(-1)                           # [B,S,M]
+            elif self.use_hyperbolic:
                 # 双曲距离：按 batch*group 展平后批量计算，再恢复形状
                 Bc, Sc, Nc, Cc = cand_points.shape
                 centroid_flat = centroid_feat.reshape(Bc * Sc, 1, Cc)
@@ -619,7 +863,8 @@ class RemoteSelector(nn.Module):
                 # RP1：候选并集上同样加上空间新颖性，保持与块内一致的得分定义
                 # （Codex 第三轮补充#4+第四轮记录#1: 二维 XY 仅限 rp1_scorer）
                 cand_nxyz = index_points(all_xyz, cand_idx)[..., _xyz_cols]  # [B,S,M,2/3]
-                cand_dist = cand_dist + self.rp1_lambda * self._spatial_novelty(
+                # 与块内一致：feature 项取负（特征最近=相关），novelty 保持正。
+                cand_dist = -cand_dist + self.rp1_lambda * self._spatial_novelty(
                     cand_nxyz, local_nxyz)
             if global_anchor is not None:
                 if self.use_hyperbolic:
@@ -1085,7 +1330,8 @@ class LocalRemoteGrouper(nn.Module):
                                               stage_idx=stage_idx,
                                               rng_seed=g16_rng_seed,
                                               selector_mode=selector_mode,
-                                              div_lambda=div_lambda)
+                                              div_lambda=div_lambda,
+                                              channel=channel)
         if hyperbolic_type == "euclidean":
             self.hyper_agg = EuclideanRemoteAggregator(channel, temperature_init=1.0)
         else:
@@ -1093,8 +1339,8 @@ class LocalRemoteGrouper(nn.Module):
                                                          hyperbolic_type=hyperbolic_type)
         # ==== 逐 stage 集成断言（Codex G16 hyp_far 复审 P0-1）====
         # 防止"selector 走 lorentz 但 aggregator 回落 poincare"的分裂态。
-        # 仅 hyp_far 强校验（六处理中唯一走双曲距离选点的链）；空串=历史 topk 行为不拦。
-        if g16_treatment == 'hyp_far':
+        # 仅 hyp_far/hyp_near 强校验（六处理中走双曲距离选点的链）；空串=历史 topk 行为不拦。
+        if g16_treatment in ('hyp_far', 'hyp_near'):
             assert self.remote_selector.use_hyperbolic, \
                 f"[stage {stage_idx}] hyp_far 但 selector.use_hyperbolic=False"
             assert self.remote_selector.hyperbolic_type == 'lorentz', \
@@ -1213,38 +1459,52 @@ class LocalRemoteGrouper(nn.Module):
             _g16_sink.clear()  # 开头清：兜底 profiling off 时的上次残留
             if hasattr(self.remote_selector, '_g16_sink'):
                 self.remote_selector._g16_sink = _g16_sink
-        remote_idx = self.remote_selector(centroid_feat, points, idx, anchor,
-                                          xytp[:, :, 0:3])  # [B, S, G]
-        # selector 缓存的记录里补填 centroid（fps_idx 只在 grouper 层可见）
-        if _g16_sink is not None and len(_g16_sink) > 0:
-            rec = _g16_sink[-1]
-            if rec.get('centroid') is None and rec.get('stage') == getattr(
-                    self.remote_selector, 'stage_idx', None):
-                rec['centroid'] = fps_idx.detach()
-                # xytp 用本 stage 完整 4 通道（含 p）——profile agent 吃 [B,N,4]
-                rec['xytp'] = xytp.detach()
-        remote_points = index_points(points, remote_idx)               # [B, S, G, C]
-        if self.remote_kda_enc is not None:
-            # 远程 KDA 时间编码（EventMamba 启发）：残差加法同局部 KDA 接法，
-            # KDA 内部按时间戳自动排序，恢复远程点间的时序因果关系
-            remote_xytp = index_points(xytp, remote_idx)               # [B, S, G, 4]
-            remote_points = remote_points + self.remote_kda_enc(
-                remote_points, remote_xytp[..., 0:1])                  # [B, S, G, C]
-        # ---- stochastic depth：训练时以 p_drop 概率逐样本跳过双曲远程聚合支路 ----
-        # 展平为 [M, G, C]（M = B*S，每个 FPS 组独立伯努利），跳过的组直接用
-        # 残差 x.mean(dim=1)（组均值）代替 hyper_agg 输出；推理（self.training=False）
-        # 时不跳过。keep mask [M,1] 与 [M,C] 广播。
-        p_drop = self.remote_stochastic_depth
-        if self.training and p_drop > 0.0:
-            G, Cc = remote_points.shape[2], remote_points.shape[3]
-            M = B * S
-            flat = remote_points.reshape(M, G, Cc)                     # [M, G, C]
-            agg = self.hyper_agg(flat.unsqueeze(1)).squeeze(1)         # [M, C]
-            residual = flat.mean(dim=1)                                # [M, C]
-            keep = (torch.rand(M, 1, device=flat.device, dtype=flat.dtype) > p_drop)
-            remote_feat = torch.where(keep, agg, residual).reshape(B, S, -1)  # [B, S, C]
+        _learned = getattr(self.remote_selector, 'g16_treatment', '') in ('learned', 'learned_v2')
+        if _learned:
+            # learned scorer：软权重 w [B,S,M] + 候选索引 cand_idx [B,S,M] → 软加权聚合
+            # （梯度回流 scorer，推理可退化为硬 top-k）
+            # center_xyz 用 fps_idx 取准确中心坐标（learned_v2 的时间跨度/XY 距离信号）
+            center_xyz = index_points(xytp[:, :, 0:3], fps_idx)        # [B, S, 3]
+            w, cand_idx = self.remote_selector(centroid_feat, points, idx, anchor,
+                                               xytp[:, :, 0:3], center_xyz=center_xyz)
+            cand_points = index_points(points, cand_idx)               # [B, S, M, C]
+            # 加权平均（除以 Σw 归一化，量级对齐 hyper_agg 的 LayerNorm 输出；
+            # 否则 one-hot 求和 = 16×特征量级，会淹没拼接里的 local 部分）
+            remote_feat = torch.einsum('bsm,bsmc->bsc', w, cand_points) / \
+                w.sum(dim=-1, keepdim=True).clamp(min=1.0)  # [B, S, C]
         else:
-            remote_feat = self.hyper_agg(remote_points)                # [B, S, C]
+            remote_idx = self.remote_selector(centroid_feat, points, idx, anchor,
+                                              xytp[:, :, 0:3])  # [B, S, G]
+            # selector 缓存的记录里补填 centroid（fps_idx 只在 grouper 层可见）
+            if _g16_sink is not None and len(_g16_sink) > 0:
+                rec = _g16_sink[-1]
+                if rec.get('centroid') is None and rec.get('stage') == getattr(
+                        self.remote_selector, 'stage_idx', None):
+                    rec['centroid'] = fps_idx.detach()
+                    # xytp 用本 stage 完整 4 通道（含 p）——profile agent 吃 [B,N,4]
+                    rec['xytp'] = xytp.detach()
+            remote_points = index_points(points, remote_idx)               # [B, S, G, C]
+            if self.remote_kda_enc is not None:
+                # 远程 KDA 时间编码（EventMamba 启发）：残差加法同局部 KDA 接法，
+                # KDA 内部按时间戳自动排序，恢复远程点间的时序因果关系
+                remote_xytp = index_points(xytp, remote_idx)               # [B, S, G, 4]
+                remote_points = remote_points + self.remote_kda_enc(
+                    remote_points, remote_xytp[..., 0:1])                  # [B, S, G, C]
+            # ---- stochastic depth：训练时以 p_drop 概率逐样本跳过双曲远程聚合支路 ----
+            # 展平为 [M, G, C]（M = B*S，每个 FPS 组独立伯努利），跳过的组直接用
+            # 残差 x.mean(dim=1)（组均值）代替 hyper_agg 输出；推理（self.training=False）
+            # 时不跳过。keep mask [M,1] 与 [M,C] 广播。
+            p_drop = self.remote_stochastic_depth
+            if self.training and p_drop > 0.0:
+                G, Cc = remote_points.shape[2], remote_points.shape[3]
+                M = B * S
+                flat = remote_points.reshape(M, G, Cc)                     # [M, G, C]
+                agg = self.hyper_agg(flat.unsqueeze(1)).squeeze(1)         # [M, C]
+                residual = flat.mean(dim=1)                                # [M, C]
+                keep = (torch.rand(M, 1, device=flat.device, dtype=flat.dtype) > p_drop)
+                remote_feat = torch.where(keep, agg, residual).reshape(B, S, -1)  # [B, S, C]
+            else:
+                remote_feat = self.hyper_agg(remote_points)                # [B, S, C]
         remote_feat = self.remote_dropout(remote_feat)
         # ---- 门控融合（SECNet 启发，remote_gate=True 时生效）----
         # gate = sigmoid(MLP([remote_feat, centroid_feat]))：由中心点特征决定

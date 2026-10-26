@@ -85,10 +85,21 @@ def parse_args():
                              '--hyperbolic_selector 互斥。需配合 --g16_treatment 选准则')
     parser.add_argument('--g16_treatment', type=str, default='',
                         choices=['', 'random', 'spatial_fixed', 'euc_far', 'euc_near',
-                                 'hyp_far', 'rp1_scorer'],
-                        help='G16 六处理选点准则（需与 --remote_g16 同开）：空串=原 topk'
+                                 'hyp_far', 'hyp_near', 'rp1_scorer', 'cosine_near',
+                                 'learned', 'learned_v2'],
+                        help='G16 选点准则（需与 --remote_g16 同开）：空串=原 topk'
                              '双曲行为；random/spatial_fixed/euc_far/euc_near/hyp_far/'
-                             'rp1_scorer（hyp_far=双曲距离选点，学长核心想法）')
+                             'hyp_near/rp1_scorer/cosine_near/learned/learned_v2'
+                             '（cosine_near=余弦相似度最近，learned=可学习 scorer v1，'
+                             'learned_v2=GAT 式交互 scorer + 4 路信号）')
+    parser.add_argument('--covariance_channel', action='store_true', default=False,
+                        help='高斯参数化通道（core idea 2）：每点加体素协方差 [σxx,σyy,σxy]'
+                             '3 维（2 阶矩，编码局部形状/方向），embed 输入 4→7，不换 backbone')
+    parser.add_argument('--density_channel', action='store_true', default=False,
+                        help='体素密度通道（0 阶矩）：每点加所在体素事件数 log1p 1 维。'
+                             '与 --covariance_channel 并存不互斥（迹≠密度）')
+    parser.add_argument('--density_bins', type=int, default=32,
+                        help='covariance/density 通道的空间体素边长（默认 32×32）')
     parser.add_argument('--rp1_selector', action='store_true', default=False,
                         help='RP1 spatial-uniform 选点：group center 由 FPS 改为 x,y 空间'
                              '均匀网格采样（只改选点，不动傅里叶聚合）')
@@ -579,7 +590,7 @@ def main(args):
         train_sampler = torch.utils.data.distributed.DistributedSampler(dataset)
         trainDataLoader = torch.utils.data.DataLoader(dataset, batch_size=args.batch_size, shuffle=False, num_workers=4, drop_last=True,sampler = train_sampler)
     else:
-        trainDataLoader = torch.utils.data.DataLoader(dataset, batch_size=args.batch_size, shuffle=True, num_workers=0, drop_last=True)
+        trainDataLoader = torch.utils.data.DataLoader(dataset, batch_size=args.batch_size, shuffle=True, num_workers=4, drop_last=True)
 
     '''MODEL LOADING'''
     num_class = args.num_category
@@ -612,7 +623,10 @@ def main(args):
                               use_polar_feature=args.polar_feature,
                               use_event_mamba_ssm=args.event_mamba_ssm,
                               use_scale_norm_fps=args.scale_norm_fps,
-                              use_hsel_scaled_coords=args.hsel_scaled_coords)
+                              use_hsel_scaled_coords=args.hsel_scaled_coords,
+                              use_covariance_channel=args.covariance_channel,
+                              use_density_channel=args.density_channel,
+                              density_bins=args.density_bins)
     criterion = cal_loss
     classifier.apply(inplace_relu)
 

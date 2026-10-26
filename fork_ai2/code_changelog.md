@@ -1539,3 +1539,149 @@ bash fork_ai2/scripts/run_3090_setup_and_run.sh chain   # 6 链串行
 
 - G16 修复 + 节流已 push（e019032 / b8daf9a），euc_near 在 gpu-server-3 跑中；
 - 待 euc_near 收敛判定 G16 是否修复，其余 treatment 与未测组件续跑。
+
+## 42. G16 hyp_far 复审三 P0 全闭合 + Codex 放行（2026-10-22）
+
+Codex 第二轮复审（接第一轮"暂不可放行 hyp_far"）逐条核验，代码层无残留 P0，放行。
+运行阶段保留两个硬前提（须现场执行）：(a) 3090 实跑 test_g16_memory.py 显存 PASS；
+(b) HPC 运行前打印 lr_hypernet.__file__ + hash + 三 stage lorentz 断言。
+
+### P0-1（LR 路径 lorentz）：闭合
+- lr_hypernet_g16.py 导入旧 grouper → v2；默认 poincare → lorentz；
+- train_lr_hyper.py argparse 默认 poincare → lorentz；
+- local_remote_grouper_v2.py 加逐 stage 断言（hyp_far 时 selector/aggregator 双端 lorentz）。
+
+### P0-2（显存门禁）：闭合
+- test_g16_memory.py 重写（B8/accum4/3 窗口/内联 EMA/external0 判定/exit 1）；
+- run_3090_setup_and_run.sh 加 batch_for()（hyp_far/rp1_scorer → 8/4）。
+
+### P0-3（lr_hypernet 模块路径）：闭合（本轮核心）
+- lr_hypernet_g16.py 内容同步为正式 fork_ai2/scripts/local_edit/lr_hypernet.py；
+- code/lr_hypernet.py 覆盖为修复版（三份 md5 一致）；
+- 补 code/models/local_remote_grouper_v2.py（自包含，不会 ImportError）；
+- code/train_lr_hyper.py 同步（:58 lorentz / :107 --g16_treatment / :112 --ema）；
+- batch_for() 收口 g16_eucnear → 8/4（三 treatment 严格配对）。
+
+### Codex 非阻断提醒（记录备查）
+- verify_hyperbolic_selector.py 测的是旧 RemoteSelector，不能用于验证 G16 hyp_far 选点；
+- local_edit/ 平铺布局无 models/，lr_hypernet.py 的 from models.* 本地不能直接 import
+  （py_compile 只查语法不查 import，属既有部署约定）；
+- CHAIN_ORDER 未排 g16 链，3090 是否跑 g16 属后续调度。
+
+### 状态
+- 代码层全绿，等 euc_near 跑完 → 3090 实跑 test_g16_memory.py（显存 PASS）→ 切 hyp_far；
+- HPC LR 全量路径代码已就绪，恢复时再做 __file__/hash/lorentz 断言现场核验。
+
+## 43. 固定选点全扫完 + rp1 方向修复 + learned scorer 方案（2026-10-23）
+
+### G16 五链对照（小样本快测，统一对比官方 60.6）
+
+| 链 | 选点语义 | 结果 |
+|---|---|---|
+| euc_near | 欧氏特征最近 | 59% ✅（唯一 work，追平 EMA 链 58.57） |
+| euc_far | 欧氏特征最远 | 44% 塌 |
+| hyp_far | 双曲最远 | 46% 塌 |
+| hyp_near | 双曲最近 | 44% 塌 |
+| rp1_scorer（修复版） | 特征最近 + 空间新颖 | 跑中（ep7=42.9%，早期不弱于 euc_near） |
+
+### 新增 hyp_near + 三个方向结论
+- hyp_near（双曲最近）补上（v2 映射/near_mode/断言/argparse/chain_flags/batch_for），
+  与 euc_near 严格对齐方向、只差距离度量。结果塌 44% < euc_near 59%——
+  **双曲距离选点被证伪**。
+- "最远"方向被证伪（euc_far 44 / hyp_far 46）；"最近"方向唯一 work（euc_near 59）。
+- 方向问题的根：原文 Global Feature-KNN 语义是"特征最近"，我们最初 topk largest=True
+  选最远，翻方向后 euc_near 修好。
+
+### rp1_scorer 方向 bug 修复（feature 项取负）
+- rp1_scorer 原实现 `score = 特征距离 + λ×空间新颖性` 取 largest = 选"特征最远"，
+  与 euc_far 同源反方向（旧版实测塌 25.59%）。
+- 修复：feature 项取负（`-距离 + λ×novelty`，距离小=相似=得分高），novelty 保持正。
+  块内 + 候选并集两处，fork_ai2 + code 两份同步。
+- 修复版 rp1v2 从零重跑（换 log_dir 避开旧 checkpoint），早期 39.3→42.9 爬、未塌。
+
+### core idea 1：learned scorer 方案（固定选点扫完后转向）
+- 学长定位：G16 的"怎么选这 16 点"是 core idea 1。
+- 论文地图 notes/learned_remote_selector_survey_20261023.md：RP1 原文 + 7 篇
+  可微选点论文（CS-Net/SampleNet/SOFT/ReparamSubset/SetTransformer/AttentionLiDAR/GRAPES），
+  全部核验真实。关键结论：SOFT 把 top-k 建模成 n→2 熵正则 OT，代价矩阵 n×2 不爆显存。
+- 落地方案 notes/learned_remote_selector_plan_20261023.md：可学习 scorer + 可微 top-k
+  （新增 g16_treatment='learned'，分三阶段：scorer+硬topk → 软top-k → 软加权聚合）。
+
+### 平台变更
+- 租约 124 到期 → 换 191（gpu-server-3 磁盘在，数据/checkpoint/环境全保留，setup 幂等）。
+- hyp_near/rp1_scorer 均从 checkpoint 续跑或换目录重跑。
+
+## 44. 固定选点扫完 + learned scorer 三轮选择器 + 论文调研（2026-10-24~25）
+
+### G16 固定选点最终对照（小样本快测，统一对比官方 60.6）
+
+| 链 | 语义 | 结果 |
+|---|---|---|
+| rp1_scorer（方向修复后） | 特征最近 + 空间新颖 | 59.64% ✅ 最优 |
+| euc_near | 欧氏特征最近 | 59.10% |
+| euc_far | 欧氏最远 | 44% 塌 |
+| hyp_far / hyp_near | 双曲最远 / 双曲最近 | 46% / 44% 塌 |
+| hclf | 双曲原型分类头 | 53% 负贡献 |
+
+结论：双曲只在聚合层有效（hgate 66.06% 最强），选点层和分类头都负贡献。
+
+### core idea 2（高斯参数化协方差通道）证伪
+- covariance_channel（4DGS 迁移，给事件点加 [σxx,σyy,σxy]）实测 50%，负贡献 8.6pp，撤。
+- 关键区分记录：密度/协方差在"输入层通道"证伪，但在"选点打分信号"位置未测（见 scorer_signal_enhancement）。
+
+### learned scorer（core idea 1）三轮选择器
+- ST_k：ep1=24.7%，稀疏梯度冷启动慢。
+- Gumbel STE（学长推荐）：ep1=30.2%，改善但追不上固定选点。
+- LapSum（论文照搬 2503.06242）：Σp=k 精确 + 稠密梯度 + 确定性，Codex 审过、P1（threshold detach）修好。
+- 归一化 bug 修复：einsum 软加权原没除以 Σw，remote_feat 量级 16× 淹没 local，已修。
+- 结论：三个选择器都试过，冷启动都追不上固定选点——瓶颈不在选择器，在打分信号
+  （RP1 8 特征只用了 2 个）和距离度量（学长 cosine KNN 66.7% vs 我们欧氏 59%）。
+
+### 论文调研（36 篇）
+- 可微选点技术路线完整：CS-Net/LapSum/Statistical Top-k/STE/Gumbel-top-k。
+- 打分信号缺口方案 notes/scorer_signal_enhancement_20261025.md（补事件密度 + XY 距离）。
+- 4DGS 迁移评估：渲染用不上，高斯参数化（协方差）已做成 core idea 2 但证伪。
+
+### 待办
+- cosine_near（代码已写未 push，等学长 RP1 原版代码确认 cosine vs 欧氏）。
+- 打分信号增强（事件密度 + XY 距离，方案已写）。
+- learned 归因消融（Codex P1 混杂：learned 绕过 hyper_agg，需补同池同聚合只变 scorer）。
+
+## 45. 组件链串行续跑：fca 真实峰值 60.493%（纠正 59.85）+ polar 接棒（2026-10-26）
+
+### 背景
+平台拆机器后「租用卡半小时无进程降级 CPU」，用 `scripts/run_remaining_chain.sh`
+串行跑 fca → polar → g16_cosine（cosine_near），一条早停退出立刻接下一條。
+
+### fca 真实结果（重要纠正）
+- 跑中口头报的「峰值 59.85%」是中途读数，**真实 best test acc = 60.493%**
+  （2026-10-26 ep47 刷新，此前 59.85 并非峰值）。
+- 对比：无组件 EMA 基线 58.57% → **+1.92pp**；官方 60.6% → −0.107pp。
+- 定位：fca 是除 hgate（66.06%）外**最好的组件**，且是第一个把「我们自己 baseline
+  与官方的 2pp 差距」基本补齐的组件（此前被定性为「微正 +1.28」，偏低了）。
+- 注意：test acc 波动大（同段 57.92–60.49），60.493 是 best-of-run；与矩阵中其余
+  组件同口径，但若要在论文里作为主结果，建议复跑一次取 EMA-of-last-k 交叉验证。
+
+### 串行链状态
+- fca 于 21:58 手动 SIGTERM（早停计数 5/20，离自然早停还有 ~15 epoch ≈ 2h，
+  结论已定，手动切链）→ 退出码 143 → 写 `~/zhaojin/logs_run/fca.done`。
+- polar 于 21:58 自动接棒，显存 21546 MiB / GPU 76%，ep1 训练中（step 600/899）。
+- 链顺序：fca（完成）→ polar（跑中）→ g16_cosine（cosine_near，最重要，待跑）。
+
+### 复盘
+- 早停计数 5/20 而非 >20，说明 ep47 刷新过 best；此前「ep26 之后一直没超 59.85，
+  早停早该触发」的推断是错的，根因是把中途读数当成了 best。
+
+### learned scorer v2（learned_v2）实现 + Codex 通过（2026-10-26）
+- 只换「打分器 + 打分信号」，候选池/M/RNG/LapSum 与 v1 逐行相同，便于干净归因。
+- 打分器：GAT 的泛化双线性交互 `LeakyReLU(a_c·W_c·c + a_n·W_n·x)`（独立 W_c/W_n，
+  非 GAT 原文共享 W），GF-Core 2509.16639 启发。
+- 信号（4 路）：cosine 相似度（学长 Global Feature-KNN 有效度量）、XY 距离、
+  时间跨度、事件密度（POLED/EventFlash 体素 log1p）。
+- 新增 `--g16_treatment learned_v2`；`center_xyz` 由 grouper 用 `fps_idx` 传入。
+- 本地自测：`Σw−G`=1.4e-6、候选不含 local、五个 v2 参数梯度非零有限、密度方向
+  正确、grouper 端到端 `new_points=(2,8,6,36)` 反传正常。
+- Codex 复审（notes/codex_review_learned_scorer_v3_20261026.md）：**无 P0，放行**。
+  P1 已修：learned_v2 且 center_xyz=None 时直接 raise（不静默退化）。
+  P2 已修：GAT 措辞改「泛化双线性」、z-score eps 1e-5→1e-3。
+- 待跑：接在 polar / cosine_near 之后，与 rp1_scorer 59.64% 对照。
