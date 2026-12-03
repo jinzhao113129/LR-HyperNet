@@ -1,0 +1,40 @@
+{
+  "cpu": {
+    "passed": true,
+    "tests_run": 37,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 12.717416800005594,
+    "gpu_smoke": "NOT RUN",
+    "training": "NOT RUN"
+  },
+  "full_size_cpu": {
+    "job": "php",
+    "passed": true,
+    "input_shape": [
+      1,
+      4,
+      10240
+    ],
+    "output_shape": [
+      1,
+      101
+    ],
+    "cpu_forward_seconds": 3.8949512999970466,
+    "parameters": 1780441,
+    "baseline_parameters": 1925849,
+    "diagnostics": {
+      "global_readout": {
+        "coefficient_rms": 0.004418373107910156,
+        "modes": 16
+      }
+    },
+    "gpu_smoke": "NOT RUN",
+    "accuracy": "NOT EVALUATED",
+    "note": "One real 10240-point sample CPU eval forward, no full-size backward."
+  },
+  "python_files": 27,
+  "light_h5_sha": "matched expected_data.json; run.py check passed",
+  "gpu": "NOT RUN",
+  "training": "NOT RUN"
+}

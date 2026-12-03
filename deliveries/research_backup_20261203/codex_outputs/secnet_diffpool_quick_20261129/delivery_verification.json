@@ -1,0 +1,11 @@
+{
+  "variant": "diffpool",
+  "cpu_tests": 38,
+  "parameters": 1995096,
+  "baseline_parameters": 1925849,
+  "parameter_change": 69247,
+  "data_source_check": true,
+  "full_10240_cpu_forward": true,
+  "gpu_smoke": "NOT RUN",
+  "training": "NOT RUN"
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-23",
+  "remote_packet": "/home/zhaojin/experiments/hgate_cosine_quick_20261123",
+  "output_root": "/home/zhaojin/logs_run/hgate_cosine_quick_20261123",
+  "launcher_pid": 1198959,
+  "training_pid": 1198994,
+  "gpu": 0,
+  "profile": "quick",
+  "variant": "fusion",
+  "batch_size": 4,
+  "grad_accum": 8,
+  "num_point": 10240,
+  "augment": 3,
+  "ema": 0.999,
+  "seed": 42,
+  "train_raw": 3596,
+  "train_augmented": 14384,
+  "test": 934,
+  "from_scratch": true,
+  "status": "running_initial_epoch",
+  "other_gpu_untouched": true
+}

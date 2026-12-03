@@ -1,0 +1,1 @@
+这是提前Stage-2增量包，不用替换之前的完整包。请先看README，使用原交付目录、同一数据及第36轮best。Stage-1继续跑150轮；有独立空闲卡再并行。先过smoke，再run_all.sh串行提取、训练、评估；失败停止，不覆盖旧结果。代码已过5项CPU检查，GPU尚待你那边验收。请把early_source.json和最终test.json等回传；不要改checkpoint或跳过strict校验。

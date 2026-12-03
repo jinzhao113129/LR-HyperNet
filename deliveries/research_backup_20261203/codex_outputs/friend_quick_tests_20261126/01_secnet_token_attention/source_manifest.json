@@ -1,0 +1,22 @@
+{
+  "bundle/augment_data.py": "a1bc8f6dbf92765dc8d36623352779a820a5efdddb56f98a2714fcb2ea1f8b23",
+  "bundle/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "bundle/models/cross_space_attention.py": "02bad770f1325ed4fe5f36b49dc830714e4cdabd5cc53591ec00ed9a87fb5666",
+  "bundle/models/csa_diagnostics.py": "9e0ef882d5dfbc0635e4646abb012fdfd2b63972a714fe95db94fd9c402b4d57",
+  "bundle/models/FECNet.py": "4cc18ec8ccdb3c4252125a8e4a2f5053032e65d99f40cd0d368821a894b4f184",
+  "bundle/models/global_token_readout.py": "0211d8666a50e23b4311f3c9f7dc2ded49ecc1197b38b5016809ff1f264208a0",
+  "bundle/models/local_remote_grouper.py": "ae8442364c6a9ae4c5885e287befdc919c1f52e0090b566afdae9e5afd7b891a",
+  "bundle/models/local_remote_grouper_v2.py": "f2316d806dd7d951cedc78176e02cec970727fd0d49537efc623718c240cef9c",
+  "bundle/models/modules.py": "335d54d5938e538321d74a32f6cbd542097978ee04f0c4cadea9f9415245cb4f",
+  "cpu_test_results.json": "3fd129e37b21ae98d4aa33a77f615d32e417130eceae5f05a434dc496ed9aec2",
+  "expected_data.json": "7bcab713187a70a6aded9a64691183e55497fc69c8679342b3908d177b464e53",
+  "imp_branch.py": "b5436d59c763fab131acad4bba46e149e19b1a02e18c94b36f9731fa52c2588f",
+  "job.json": "959372f3ee63a57de8090375599dc0aa71092ad896b69b7c92bce38b854037eb",
+  "muon_optimizer.py": "efb88d42d923fafa6b8ce098a017a75da0ea5298458dc7bd277c5d7ad2189683",
+  "reference/FECNet_before_readout.py": "5e9bc4c9f4380137215cc1c543fb7b04eec2b9aea3b0fc87e867380b8c20e77c",
+  "references.json": "03ab076a612458ad563ad4fcd59276e5d27198603bab03567dfd907b62077a4b",
+  "run.py": "9b28735b52d7fdd5c20abe886408650483aab206ab8016d784c54efb11bcf53f",
+  "start.sh": "c9347c961cc648d031f0fb957952943236e5c5cd6ec137f05c650b2c0cf73fc3",
+  "test_preparation.py": "49f1350e9c854170de0720008efa18fa8f447ce5eab2db52ebfc60ae36c082e1",
+  "test_readout.py": "cafa6b2ad8e19d62ad5cd7502038c7d7f305c03d1108cfd83ac30d77d96c4598"
+}

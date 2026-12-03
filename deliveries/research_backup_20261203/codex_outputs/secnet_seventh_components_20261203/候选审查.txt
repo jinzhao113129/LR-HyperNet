@@ -1,0 +1,11 @@
+第七批目标：三个新的SECNet单路快测，恰好一个含双曲。尚未最终选定、未实现、未启动训练。
+已检查现有组件包及问题说明，未命中StarNet/KAN/双曲监督对比的同题准备记录；仍需查历史主线代码。
+待审候选：
+1. Hyperbolic Category Discovery (CVPR2025)中的监督双曲距离/角度对比。仅借鉴目标函数，不能引入原文DINO预训练或把类别发现整套协议搬进来。小microbatch8且101类，批内同类正样本缺失是重要可行性问题，必须先解决采样与额外前向预算再决定。
+2. KAC (CVPR2025)可学习边函数分类器。原文针对持续学习；本任务仅迁移分类器非线性表示，不能声称持续学习效果。需核对源码样条基、参数量与旧分类头的差异。
+3. Rewrite the Stars (CVPR2024)逐元素乘法高阶通道交互。不是2025/26论文；需核对与已有MambaOut门控、Lorentz交互的机制重叠，若仅重命名门控则淘汰。
+其他候选：PointKAN ICMR2026；SMA Sensors2026，但排序机制需防止重复SAST并破坏时间FFT语义。
+来源：
+https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_Hyperbolic_Category_Discovery_CVPR_2025_paper.pdf
+https://openaccess.thecvf.com/content/CVPR2025/papers/Hu_KAC_Kolmogorov-Arnold_Classifier_for_Continual_Learning_CVPR_2025_paper.pdf
+https://openaccess.thecvf.com/content/CVPR2024/papers/Ma_Rewrite_the_Stars_CVPR_2024_paper.pdf

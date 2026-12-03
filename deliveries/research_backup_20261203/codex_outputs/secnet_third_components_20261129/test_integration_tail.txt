@@ -1,0 +1,113 @@
+class IntegrationTests(unittest.TestCase):
+    """单路边界、原基线一致性和真实网络完整恢复。"""
+
+    def test_source_identity(self):
+        """运行源码及配置都在固定清单中。"""
+        self.assertTrue(source_identity())
+
+    def test_unchanged_shared_parameters_and_rng(self):
+        """完整基线先构造，未替换参数及主随机流保持逐位一致。"""
+        torch.manual_seed(42); base = make_model('baseline', tiny=True)
+        rng = torch.get_rng_state().clone()
+        for variant in VARIANTS:
+            torch.manual_seed(42); mod = make_model(variant, tiny=True)
+            self.assertTrue(torch.equal(rng, torch.get_rng_state()))
+            for name, value in mod.state_dict().items():
+                original = name.replace('embed_dim.base.', 'embed_dim.')
+                if original in base.state_dict() and value.shape == base.state_dict()[original].shape:
+                    torch.testing.assert_close(value, base.state_dict()[original], rtol=0, atol=0)
+
+    def test_no_snn_gate_or_old_components(self):
+        """只有单路SECNet，不叠加前一批三项或双曲/CSA/G16。"""
+        for variant in VARIANTS:
+            model = make_model(variant, tiny=True)
+            self.assertFalse(hasattr(model, 'snn'))
+            self.assertFalse(model.use_hyperbolic_gate); self.assertFalse(model.use_cross_space_attention)
+            self.assertEqual(len(model.fft_sptaial_list), 3); self.assertEqual(len(model.fft_temporal_list), 3)
+            self.assertFalse(any('DifferentialNeighborPool' in type(m).__name__ for m in model.modules()))
+
+    def test_off_path_matches_frozen_baseline(self):
+        """不启用新组件时与原FECNet参数和前向逐位一致。"""
+        namespace = {}
+        source = (ROOT / 'reference/FECNet_original.py').read_text(encoding='utf-8')
+        exec(compile(source, 'original_fecnet.py', 'exec'), namespace)
+        torch.manual_seed(42); a = make_model('baseline', tiny=True).eval()
+        torch.manual_seed(42); b = namespace['FECNet'](num_classes=101, group_number=[96, 48, 24, 12]).eval()
+        data = points(1)
+        torch.manual_seed(9); ya = a(data)
+        torch.manual_seed(9); yb = b(data)
+        torch.testing.assert_close(ya, yb, rtol=0, atol=0)
+
+    def test_five_steps_real_secnet_gradients(self):
+        """真实小输入单路五步，新增模块和原分类器均有有限非零梯度。"""
+        markers = {'graphsmooth':'local_grouper_list.2.fps_parameter', 'geoprime':'aggregation_list.2.fuse.weight',
+                   'gatedconv':'conv_list.2.conv.weight'}
+        for variant in VARIANTS:
+            torch.manual_seed(42); model = make_model(variant, tiny=True)
+            ids = {id(p) for p in model.parameters()}
+            optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=.0001)
+            names = set()
+            for step in range(5):
+                optimizer.zero_grad(set_to_none=True)
+                logits = model(points()); loss = model_loss(model, logits, torch.tensor([1, 7]))
+                loss.backward()
+                self.assertTrue(torch.isfinite(loss))
+                self.assertTrue(all(torch.isfinite(p.grad).all() for p in model.parameters() if p.grad is not None))
+                names.update(n for n, p in model.named_parameters() if p.grad is not None and p.grad.abs().sum() > 0)
+                optimizer.step()
+            self.assertIn(markers[variant], names)
+            self.assertTrue(any(n.startswith('classifier.') for n in names))
+            self.assertEqual(ids, {id(p) for p in model.parameters()})
+
+    def test_tail_batch_strict_reload_and_no_carry(self):
+        """eval支持单条，A→B→A和严格重载后相同FPS种子输出一致。"""
+        data = points(1)
+        for variant in VARIANTS:
+            model = make_model(variant, tiny=True).eval(); other = copy.deepcopy(model)
+            other.load_state_dict(model.state_dict(), strict=True)
+            torch.manual_seed(8); first = model(data)
+            model(points(1)); torch.manual_seed(8)
+            torch.testing.assert_close(first, model(data), rtol=0, atol=0)
+            torch.manual_seed(8)
+            torch.testing.assert_close(first, other(data), rtol=0, atol=0)
+
+    def test_optimizer_scheduler_rng_ema_resume(self):
+        """完整训练状态恢复后，下一步模型/EMA/LR与连续训练逐位相同。"""
+        for variant in VARIANTS:
+            torch.manual_seed(4); a = make_model(variant, tiny=True)
+            opt = torch.optim.AdamW(a.parameters(), lr=.001, weight_decay=.0001)
+            sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, 100); ema = copy.deepcopy(a).eval()
+            data, labels = points(), torch.tensor([1, 2])
+            model_loss(a, a(data), labels).backward(); opt.step(); sch.step(); ema_update(ema, a)
+            state = copy.deepcopy((a.state_dict(), opt.state_dict(), sch.state_dict(), rng_state(), ema.state_dict()))
+            b = make_model(variant, tiny=True); b.load_state_dict(state[0], strict=True)
+            optb = torch.optim.AdamW(b.parameters(), lr=.001, weight_decay=.0001)
+            schb = torch.optim.lr_scheduler.CosineAnnealingLR(optb, 100)
+            optb.load_state_dict(state[1]); schb.load_state_dict(state[2])
+            emab = copy.deepcopy(b).eval(); emab.load_state_dict(state[4], strict=True)
+            for model, optimizer, scheduler, average in [(a,opt,sch,ema),(b,optb,schb,emab)]:
+                restore_rng(copy.deepcopy(state[3])); optimizer.zero_grad(set_to_none=True)
+                model_loss(model, model(data), labels).backward(); optimizer.step(); scheduler.step(); ema_update(average, model)
+            self.assertEqual(sch.get_last_lr(), schb.get_last_lr())
+            for left, right in [(a,b),(ema,emab)]:
+                for name, value in left.state_dict().items():
+                    torch.testing.assert_close(value, right.state_dict()[name], rtol=0, atol=0)
+
+    def test_diagnostics_do_not_advance_rng_or_buffers(self):
+        """诊断只读最近batch标量，不重复前向或改变BN统计。"""
+        for variant in VARIANTS:
+            model = make_model(variant, tiny=True).eval(); model(points(1))
+            before = copy.deepcopy(model.state_dict()); rng = torch.get_rng_state().clone()
+            self.assertTrue(component_diagnostics(model))
+            self.assertTrue(torch.equal(rng, torch.get_rng_state()))
+            for name, value in before.items():
+                torch.testing.assert_close(value, model.state_dict()[name], rtol=0, atol=0)
+
+    def test_no_external_weights(self):
+        """构造过程不下载或读取旧权重。"""
+        with patch('torch.load', side_effect=AssertionError('unexpected external weights')):
+            for variant in VARIANTS: make_model(variant, tiny=True)
+
+
+if __name__ == '__main__':
+    unittest.main()

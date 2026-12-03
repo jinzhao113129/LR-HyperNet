@@ -1,0 +1,20 @@
+{
+  "point_event.py": {
+    "repository": "wzz-z/PointEvent",
+    "commit": "55086b64950385f335a06a1123332e7d302a57b1",
+    "source": "models/PointEvent/PointEvent.py",
+    "sha256": "13bcda4da5997a95dd83f1a368eb921ec041fc0811f08f65569cb78f5dd75e11"
+  },
+  "point_event_config.py": {
+    "repository": "wzz-z/PointEvent",
+    "commit": "55086b64950385f335a06a1123332e7d302a57b1",
+    "source": "configs/EVUAV/evuav_polarity_accum.py",
+    "sha256": "6b0f944be09c2804e2f9f0d2a6bf6f961ef4c1b933e8fee5fa9e58b703f916b3"
+  },
+  "attenfeed": {
+    "paper": "https://arxiv.org/abs/2610.10303",
+    "version": "v1",
+    "formula": "Eq4/5",
+    "official_code": "not confirmed; independent formula implementation"
+  }
+}

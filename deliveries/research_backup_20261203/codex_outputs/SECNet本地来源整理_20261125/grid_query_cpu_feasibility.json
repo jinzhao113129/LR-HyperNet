@@ -1,0 +1,24 @@
+{
+  "scope": "one_record_CPU_feasibility_only",
+  "rows": 1,
+  "points": 10240,
+  "definition": "strictly before quantized bin start; no current-event microsecond identity",
+  "shape": [
+    10240,
+    12
+  ],
+  "finite": true,
+  "future_or_equal_timestamp_violations": 0,
+  "any_history_fraction": 0.71328125,
+  "slot_coverage": [
+    0.5322265625,
+    0.353515625,
+    0.22050781548023224,
+    0.529589831829071,
+    0.33251953125,
+    0.19833984971046448
+  ],
+  "synthetic_boundary_test": true,
+  "training_started": false,
+  "augmentation_consistency_verified": false
+}

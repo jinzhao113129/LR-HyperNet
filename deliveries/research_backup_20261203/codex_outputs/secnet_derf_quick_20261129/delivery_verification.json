@@ -1,0 +1,11 @@
+{
+  "variant": "derf",
+  "cpu_tests": 38,
+  "parameters": 1925855,
+  "baseline_parameters": 1925849,
+  "parameter_change": 6,
+  "data_source_check": true,
+  "full_10240_cpu_forward": true,
+  "gpu_smoke": "NOT RUN",
+  "training": "NOT RUN"
+}

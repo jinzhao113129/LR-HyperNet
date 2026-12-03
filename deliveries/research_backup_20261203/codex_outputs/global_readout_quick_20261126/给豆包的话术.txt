@@ -1,0 +1,5 @@
+【背景】按修订任务书准备简化全局读出，不是AGCN复现。
+【我做完了】独立副本在 D:\UserData\Desktop\学习\进组\codex_outputs\global_readout_quick_20261126。新建global_token_readout.py，接通FECNet、原训练器、extract_preds及恢复开关。changes.diff列接线差异，README解释平均对照与参数增量。
+【请审查】两模式仅聚合权重不同、输出2C保持分类器；平均模式token是偏置而非择点；是否接受876960个的额外投影参数（实际量以test_results.json为准）。
+【测试情况】6项CPU测试及Python语法通过，包括关闭路径逐位一致和完整小规模骨干反传；10240点GPU冒烟、效率、训练及配对评估未实测。
+【不要做】不改当前CSA/TORE/融合或队列，不提交Git、不更新飞书，先审核本地原型再决定GPU验收与训练排期。

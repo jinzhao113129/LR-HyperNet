@@ -1,0 +1,10 @@
+{
+  "cpu_tests": 11,
+  "passed": true,
+  "py_compile_files": 22,
+  "module_parameters_540": 876960,
+  "gpu_test": "not_run",
+  "training_started": false,
+  "launch_dry_run": true,
+  "queue_started": false
+}

@@ -1,0 +1,1 @@
+请只读审查temporal_guidance.py及run.model_loss。后一步教师detach、温度2、权重1、最大项强制保留/其余drop0.5；作用融合logits，非原文逐行复现。不要改在跑IMP、其他包或飞书，不启动训练。有问题单列。重点核对原TET与新KL是否叠加过强。

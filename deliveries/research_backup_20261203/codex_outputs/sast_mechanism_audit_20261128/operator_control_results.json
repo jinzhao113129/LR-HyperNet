@@ -1,0 +1,39 @@
+{
+  "scope": "one saved center set; synthetic features and filters, no checkpoint",
+  "spectral": {
+    "correct": {
+      "eigen_residual": 9.085588336939831e-16,
+      "reindex_abs_cosine": 1.0,
+      "reindex_vector_error": 1.7742744044624407e-14
+    },
+    "wrong_eigh": {
+      "eigen_residual": 0.09568353679078472,
+      "reindex_abs_cosine": 0.9445980148141547,
+      "reindex_vector_error": 0.3328723034013051
+    }
+  },
+  "synthetic_fft": {
+    "identity": {
+      "reverse_vs_identity": 4.1967580323236714e-16,
+      "random_vs_identity": 4.107608478191641e-16,
+      "fiedler_vs_identity": 4.256822134053878e-16,
+      "fiedler_reverse_vs_fiedler": 4.2859758451040748e-16,
+      "jitter_vs_fiedler": 3.57963632725348e-16
+    },
+    "real": {
+      "reverse_vs_identity": 4.02151374992675e-16,
+      "random_vs_identity": 1.438264389212536,
+      "fiedler_vs_identity": 1.4417000315983457,
+      "fiedler_reverse_vs_fiedler": 4.011745120432278e-16,
+      "jitter_vs_fiedler": 0.7418622811273106
+    },
+    "complex": {
+      "reverse_vs_identity": 1.4234941433815156,
+      "random_vs_identity": 1.4253160609452182,
+      "fiedler_vs_identity": 1.4348099110511394,
+      "fiedler_reverse_vs_fiedler": 1.38994157419455,
+      "jitter_vs_fiedler": 0.7677589665317903
+    }
+  },
+  "warning": "Output differences alone do not establish useful geometry, stability of learned weights, or accuracy gains."
+}

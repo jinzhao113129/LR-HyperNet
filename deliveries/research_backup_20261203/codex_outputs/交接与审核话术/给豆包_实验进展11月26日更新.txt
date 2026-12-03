@@ -1,0 +1,8 @@
+今天的更新稿已准备好：
+D:\UserData\Desktop\学习\进组\codex_outputs\实验进展\2026-11-26.md
+统一稿也同步在 codex_outputs\实验进展_每日更新.md。
+请审核后更新原来这一篇《实验进展》：https://my.feishu.cn/docx/R1dRdOsOGoocdUxCVL7c7BVDnYe
+放到11月26日下面，不新建文档，不覆盖前几天。写入后核对正文。
+内容包括CSA第69轮早停、日志最好61.670%，TORE上传与冒烟完成并开始训练，以及简化全局读出准备情况。TORE进度标明截至11:00；CPU通过不写成GPU通过，接续入口准备完成不写成已经运行。
+全局读出包在 codex_outputs\global_readout_quick_20261126，README、changes.diff、test_results.json供审查。11项CPU测试通过。请重点核对attention/mean对照、876960参数增量及只有匹配对照才能归因的边界。
+不要修改正在跑的TORE、既有CSA结果或队列，不提交Git。

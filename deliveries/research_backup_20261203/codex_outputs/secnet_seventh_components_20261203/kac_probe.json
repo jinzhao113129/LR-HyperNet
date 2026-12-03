@@ -1,0 +1,8 @@
+{
+  "finite": true,
+  "input_gradient": 0.06184014305472374,
+  "coefficient_gradient": 4.7388200759887695,
+  "parameters": 414208,
+  "zero_init_matches_author": true,
+  "unused_author_base_branch_not_included": true
+}

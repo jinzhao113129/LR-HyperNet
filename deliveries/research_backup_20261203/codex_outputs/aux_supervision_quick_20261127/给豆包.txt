@@ -1,0 +1,1 @@
+请只读审查本包auxiliary_heads.py、FECNet.forward训练分支与run.model_loss。两辅助头只预测样本类别，总权重0.1；eval不执行头，原最终分类保留。不是DeepLA-Net完整HDS。不要改其他组件、开训练或更新飞书；问题单列。

@@ -1,0 +1,24 @@
+{
+  "parameters": 4003986,
+  "components": {
+    "secnet": 1683389,
+    "snn": 1923584,
+    "sec_project": 278896,
+    "snn_project": 66304,
+    "fusion_head": 51813
+  },
+  "sdna": {
+    "feature_dim": 256,
+    "blocks": [
+      1,
+      2
+    ],
+    "grid": 128,
+    "time_steps": 16,
+    "iLIF_tau": 1.5,
+    "gate_bn_count": 3
+  },
+  "hyperbolic_gates": 3,
+  "full_gpu_smoke": "NOT RUN",
+  "torch_cpu": "2.12.0+cpu"
+}

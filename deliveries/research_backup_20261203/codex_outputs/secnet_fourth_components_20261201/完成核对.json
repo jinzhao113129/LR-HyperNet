@@ -1,0 +1,20 @@
+{
+  "trendcal": {
+    "cpu_tests": 37,
+    "py_files": 27,
+    "params": 1925713,
+    "gpu": "NOT RUN"
+  },
+  "php": {
+    "cpu_tests": 37,
+    "py_files": 27,
+    "params": 1780441,
+    "gpu": "NOT RUN"
+  },
+  "fdpoint": {
+    "cpu_tests": 37,
+    "py_files": 27,
+    "params": 1974315,
+    "gpu": "NOT RUN"
+  }
+}

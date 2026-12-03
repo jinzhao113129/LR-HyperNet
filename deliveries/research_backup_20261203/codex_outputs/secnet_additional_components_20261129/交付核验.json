@@ -1,0 +1,23 @@
+{
+  "ece": {
+    "zip": "secnet_ece_quick_20261129.zip",
+    "sha256": "08ade665a6b574d215f1958660ea4e57608c55ab5841c3df023f68369b177089",
+    "bytes": 216971,
+    "parameters": 1976473,
+    "cpu_tests": 39
+  },
+  "acpe": {
+    "zip": "secnet_acpe_quick_20261129.zip",
+    "sha256": "a7dcaf06295c943c8fa4aca37728843f369500128f0006779131b2a4b7b2bb9a",
+    "bytes": 217105,
+    "parameters": 2000025,
+    "cpu_tests": 39
+  },
+  "attenfeed": {
+    "zip": "secnet_attenfeed_quick_20261129.zip",
+    "sha256": "0442d7d08cb8699130bfa8c1ad52027876519dcbf702f6764bbc7c17d63fdb13",
+    "bytes": 217422,
+    "parameters": 1926659,
+    "cpu_tests": 39
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "job": "hypangle",
+  "source_manifest_sha256": "a4245470f9efb9d30164d0bec0c4be2372e1039e478c9507e60f6842f9187b74",
+  "data": {
+    "train": {
+      "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+      "count": 3596
+    },
+    "test": {
+      "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+      "count": 934
+    }
+  },
+  "shape": [
+    1,
+    101
+  ],
+  "finite": true,
+  "seconds": 3.7739031999954022,
+  "parameters": 1932788,
+  "diagnostics": {
+    "classifier.5": {
+      "mean_ball_radius": 0.4988234043121338,
+      "curvature": 1.0,
+      "temperature": 0.10000000149011612
+    }
+  },
+  "gpu_tested": false,
+  "training_started": false
+}

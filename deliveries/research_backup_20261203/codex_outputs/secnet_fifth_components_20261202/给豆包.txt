@@ -1,0 +1,6 @@
+【背景】新增三个独立SECNet单路快测，其中一项包含双曲元素；不改现有四项队列，不启动训练。
+【我做完了】secnet_hypangle_quick_20261203：HPEC外角启发的双曲分类头，改classifier最后一层；secnet_dualnorm_quick_20261203：PointNorm LMGS双向特征归一化，改最后stage分组后特征；secnet_pointmil_quick_20261203：PointMIL非线性合取证据读出，改尾部。三包均沿用3596/934、10240点轻量协议，不加SNN/HGate/Lorentz/CSA/G16。中央研究与测试在codex_outputs/secnet_fifth_components_20261202，日期为调研起始日，交付包按12月3日命名。
+【请审查】原文与本次适配边界；双曲外角逐对公式与batch隔离；等半径原型的排序等价边界；PointNorm坐标通道保持原路径、两次std按样本计算；PointMIL先逐点非线性分类再注意力相乘求mean，不是逐点标签监督或token读出；单卡串行、严格恢复和源码数据身份。
+【已知问题】GPU五步反传、显存、吞吐和准确率均未运行。HPEC并非原锥hinge/Backclip复现；PointNorm为IJCNN2023，不能写成新近论文；PointMIL无原3D位置编码或上下文图。单种子只作筛选，不承诺涨分。未改原模型/checkpoint、历史结果或Git，未更新在线飞书。
+【测试情况】每包34项CPU测试（14项本批＋20项继承，同一套重复不是102项独立测试）；真实10240点CPU前向和数据SHA/条数检查；三项串行6项控制流模拟测试。以各包cpu_test_results.json、full_cpu_verification.json及交付总核验为准。
+【下一步】审查后在获准的空闲单卡上做GPU验收，再启动独立训练或包内新三项串行队列；不要覆盖在跑全量/旧四项队列，不提交Git。

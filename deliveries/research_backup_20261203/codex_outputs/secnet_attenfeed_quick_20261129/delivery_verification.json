@@ -1,0 +1,41 @@
+{
+  "cpu": {
+    "passed": true,
+    "tests_run": 39,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 6.8816453000035835,
+    "gpu_smoke": "NOT RUN",
+    "training": "NOT RUN"
+  },
+  "full_size_cpu": {
+    "job": "attenfeed",
+    "passed": true,
+    "input_shape": [
+      1,
+      4,
+      10240
+    ],
+    "output_shape": [
+      1,
+      101
+    ],
+    "cpu_forward_seconds": 2.2839321000064956,
+    "parameters": 1926659,
+    "baseline_parameters": 1925849,
+    "diagnostics": {
+      "conv_list.2": {
+        "attention_entropy": 6.22568416595459,
+        "hidden": 136
+      }
+    },
+    "gpu_smoke": "NOT RUN",
+    "accuracy": "NOT EVALUATED",
+    "note": "One real 10240-point sample CPU eval forward, no full-size backward."
+  },
+  "python_files": 25,
+  "source_files": 29,
+  "data_check": "run.py check exited 0; frozen H5 SHA matched",
+  "gpu": "NOT RUN",
+  "training": "NOT RUN"
+}

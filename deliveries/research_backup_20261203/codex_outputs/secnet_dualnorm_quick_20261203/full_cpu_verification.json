@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "job": "dualnorm",
+  "source_manifest_sha256": "29a0c6d989627d6cff4a22554af9cba6f860bbd13c317802d7ea6a0ae0ace8ef",
+  "data": {
+    "train": {
+      "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+      "count": 3596
+    },
+    "test": {
+      "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+      "count": 934
+    }
+  },
+  "shape": [
+    1,
+    101
+  ],
+  "finite": true,
+  "seconds": 3.878493199998047,
+  "parameters": 1926921,
+  "diagnostics": {
+    "local_grouper_list.2.normalizer": {
+      "forward_std": 0.059561967849731445,
+      "reverse_std": 0.7838279604911804
+    }
+  },
+  "gpu_tested": false,
+  "training_started": false
+}

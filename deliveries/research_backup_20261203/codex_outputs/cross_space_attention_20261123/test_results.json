@@ -1,0 +1,8 @@
+{
+  "cpu_tests": 6,
+  "passed": 6,
+  "python": "D:/Pyhton/python.exe",
+  "syntax_files": 15,
+  "gpu_tested": false,
+  "training_started": false
+}

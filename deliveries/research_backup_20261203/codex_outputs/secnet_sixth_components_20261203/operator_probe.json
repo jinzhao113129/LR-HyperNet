@@ -1,0 +1,8 @@
+{
+  "lorentz_constraint": 2.220446049250313e-16,
+  "boost_inverse": 2.220446049250313e-16,
+  "finite_output": true,
+  "finite_grad": true,
+  "bias_grad": 0.005779097322374582,
+  "eval_preserves_stats": true
+}

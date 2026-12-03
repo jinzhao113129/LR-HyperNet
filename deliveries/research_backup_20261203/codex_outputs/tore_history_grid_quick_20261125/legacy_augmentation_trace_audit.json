@@ -1,0 +1,17 @@
+{
+  "real_samples": 6,
+  "versions": 3,
+  "rows_compared": 24,
+  "points_per_row": 10240,
+  "all_four_channels_bitwise_equal": true,
+  "labels_equal": true,
+  "marks_equal": true,
+  "operator_ids_covered": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "history_features_generated": false
+}

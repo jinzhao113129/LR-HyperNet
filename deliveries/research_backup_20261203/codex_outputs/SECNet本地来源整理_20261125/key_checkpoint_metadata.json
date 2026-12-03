@@ -1,0 +1,74 @@
+[
+  {
+    "path": "D:\\数据集\\NCaltech\\checkpoint\\best_checkpoint.pth",
+    "bytes": 43639131,
+    "sha256": "c97484825fbcb20125ade98a0da675cd4fa2f8409da26206818728b50edb5f18",
+    "epoch": 158,
+    "best_test_acc": 82.377,
+    "acc": 82.377,
+    "best_test_seq": null,
+    "args_type": "NoneType"
+  },
+  {
+    "path": "D:\\数据集\\NCaltech\\checkpoint\\last_checkpoint.pth",
+    "bytes": 43639131,
+    "sha256": "127f6e164b65d644a0d5fd7ae9636db12544dd1dc0d11c384c994b04ac0909e5",
+    "epoch": 349,
+    "best_test_acc": 82.377,
+    "acc": 81.745,
+    "best_test_seq": null,
+    "args_type": "NoneType"
+  },
+  {
+    "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\checkpoints_backup\\cosine_near_rerun\\best_checkpoint.pth",
+    "bytes": 34112392,
+    "sha256": "1ec40a139acb3041c55c569a891ff5262b51176b0905a3b0d6d7fdf95bd271e3",
+    "epoch": 66,
+    "best_test_acc": 63.597,
+    "acc": 63.597,
+    "best_test_seq": 0.6359743040685225,
+    "args_type": "dict",
+    "selected_args": {
+      "num_point": 10240,
+      "batch_size": 4,
+      "grad_accum": 8,
+      "hyperbolic_gate": false,
+      "remote_g16": true,
+      "g16_treatment": "cosine_near",
+      "augment": 3,
+      "ema": 0.999,
+      "seed": 42
+    }
+  },
+  {
+    "path": "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\round3\\recovered_artifacts_20261121\\cosine_near_rerun_raw_best.pth",
+    "bytes": 34112392,
+    "sha256": "1ec40a139acb3041c55c569a891ff5262b51176b0905a3b0d6d7fdf95bd271e3",
+    "epoch": 66,
+    "best_test_acc": 63.597,
+    "acc": 63.597,
+    "best_test_seq": 0.6359743040685225,
+    "args_type": "dict",
+    "selected_args": {
+      "num_point": 10240,
+      "batch_size": 4,
+      "grad_accum": 8,
+      "hyperbolic_gate": false,
+      "remote_g16": true,
+      "g16_treatment": "cosine_near",
+      "augment": 3,
+      "ema": 0.999,
+      "seed": 42
+    }
+  },
+  {
+    "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\outputs\\hpc_snapshot_20261013_1855\\best_checkpoint.pth",
+    "bytes": 37314994,
+    "sha256": "43b6d7b9aa992bc841ad1cf2f1358be81906d77bbbb1288ddd64af24c45a68f7",
+    "epoch": 45,
+    "best_test_acc": 47.752,
+    "acc": 47.752,
+    "best_test_seq": 0.47751605995717344,
+    "args_type": "NoneType"
+  }
+]

@@ -1,0 +1,228 @@
+{
+  "official_core_checks": [
+    {
+      "root": "D:\\UserData\\Desktop\\学习\\进组\\SECNet_official",
+      "checks": [
+        {
+          "file": "models/FECNet.py",
+          "working_tree_matches_HEAD_ignoring_CRLF": true
+        },
+        {
+          "file": "models/modules.py",
+          "working_tree_matches_HEAD_ignoring_CRLF": true
+        },
+        {
+          "file": "dataprocess/generate_ncaltech101.py",
+          "working_tree_matches_HEAD_ignoring_CRLF": true
+        },
+        {
+          "file": "train_frequency.py",
+          "working_tree_matches_HEAD_ignoring_CRLF": true
+        }
+      ]
+    },
+    {
+      "root": "D:\\UserData\\Desktop\\学习\\进组\\SECNet_ICML",
+      "checks": [
+        {
+          "file": "models/FECNet.py",
+          "working_tree_matches_HEAD_ignoring_CRLF": true
+        },
+        {
+          "file": "models/modules.py",
+          "working_tree_matches_HEAD_ignoring_CRLF": true
+        },
+        {
+          "file": "dataprocess/generate_ncaltech101.py",
+          "working_tree_matches_HEAD_ignoring_CRLF": true
+        },
+        {
+          "file": "train_frequency.py",
+          "working_tree_matches_HEAD_ignoring_CRLF": true
+        }
+      ]
+    }
+  ],
+  "weight_files": [
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\round3\\recovered_artifacts_20261121\\cosine_near_rerun_raw_best.pth",
+      "bytes": 34112392,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\eventhyperbolic\\runs\\real.pt",
+      "bytes": 9751080,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\eventhyperbolic\\runs\\real_smoke.pt",
+      "bytes": 3250758,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\checkpoints_backup\\cosine_near_rerun\\best_checkpoint.pth",
+      "bytes": 34112392,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\outputs\\hpc_snapshot_20261013_1855\\best_checkpoint.pth",
+      "bytes": 37314994,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\outputs\\hpc_snapshot_20261013_1855\\last_checkpoint.pth",
+      "bytes": 37314994,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-27_14-26\\checkpoints\\best_checkpoint.pth",
+      "bytes": 4598186,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-27_14-26\\checkpoints\\last_checkpoint.pth",
+      "bytes": 4598186,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-28_09-28\\checkpoints\\best_checkpoint.pth",
+      "bytes": 4499956,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-28_09-28\\checkpoints\\last_checkpoint.pth",
+      "bytes": 4499956,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-28_20-28\\checkpoints\\best_checkpoint.pth",
+      "bytes": 2249962,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-28_20-28\\checkpoints\\last_checkpoint.pth",
+      "bytes": 2249962,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-28_23-29\\checkpoints\\best_checkpoint.pth",
+      "bytes": 3358762,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-28_23-29\\checkpoints\\last_checkpoint.pth",
+      "bytes": 3358762,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-29_00-58\\checkpoints\\best_checkpoint.pth",
+      "bytes": 3065566,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-29_00-58\\checkpoints\\last_checkpoint.pth",
+      "bytes": 3065630,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-29_10-33\\checkpoints\\best_checkpoint.pth",
+      "bytes": 1770730,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\log\\classification\\2025-07-29_10-33\\checkpoints\\last_checkpoint.pth",
+      "bytes": 1770730,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-27_14-26\\checkpoints\\best_checkpoint.pth",
+      "bytes": 4598186,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-27_14-26\\checkpoints\\last_checkpoint.pth",
+      "bytes": 4598186,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-28_09-28\\checkpoints\\best_checkpoint.pth",
+      "bytes": 4499956,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-28_09-28\\checkpoints\\last_checkpoint.pth",
+      "bytes": 4499956,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-28_20-28\\checkpoints\\best_checkpoint.pth",
+      "bytes": 2249962,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-28_20-28\\checkpoints\\last_checkpoint.pth",
+      "bytes": 2249962,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-28_23-29\\checkpoints\\best_checkpoint.pth",
+      "bytes": 3358762,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-28_23-29\\checkpoints\\last_checkpoint.pth",
+      "bytes": 3358762,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-29_00-58\\checkpoints\\best_checkpoint.pth",
+      "bytes": 3065566,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-29_00-58\\checkpoints\\last_checkpoint.pth",
+      "bytes": 3065630,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-29_10-33\\checkpoints\\best_checkpoint.pth",
+      "bytes": 1770730,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\log\\classification\\2025-07-29_10-33\\checkpoints\\last_checkpoint.pth",
+      "bytes": 1770730,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\checkpoint\\best_checkpoint(1).pth",
+      "bytes": 43639131,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\checkpoint\\best_checkpoint(2).pth",
+      "bytes": 43639131,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\checkpoint\\best_checkpoint.pth",
+      "bytes": 43639131,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\checkpoint\\last_checkpoint(1).pth",
+      "bytes": 43639131,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\checkpoint\\last_checkpoint(2).pth",
+      "bytes": 43639131,
+      "lfs_pointer": false
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\checkpoint\\last_checkpoint.pth",
+      "bytes": 43639131,
+      "lfs_pointer": false
+    }
+  ]
+}

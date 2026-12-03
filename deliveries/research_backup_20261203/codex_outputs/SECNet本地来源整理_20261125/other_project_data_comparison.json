@@ -1,0 +1,74 @@
+{
+  "old_split_path": "D:\\UserData\\Desktop\\学习\\进组\\eventhyperbolic\\data\\N-Caltech101\\split.json",
+  "old_split_counts": {
+    "train": 6139,
+    "val": 2570
+  },
+  "membership_comparison": {
+    "train": {
+      "total": 3596,
+      "same_membership": 2551
+    },
+    "test": {
+      "total": 934,
+      "same_membership": 261
+    }
+  },
+  "raw_member_checks": [
+    {
+      "member": "Caltech101/BACKGROUND_Google/image_0349.bin",
+      "exists": true,
+      "same_sha256": true
+    },
+    {
+      "member": "Caltech101/Faces_easy/image_0196.bin",
+      "exists": true,
+      "same_sha256": true
+    },
+    {
+      "member": "Caltech101/Motorbikes/image_0781.bin",
+      "exists": true,
+      "same_sha256": true
+    },
+    {
+      "member": "Caltech101/airplanes/image_0375.bin",
+      "exists": true,
+      "same_sha256": true
+    },
+    {
+      "member": "Caltech101/butterfly/image_0021.bin",
+      "exists": true,
+      "same_sha256": true
+    },
+    {
+      "member": "Caltech101/crocodile_head/image_0024.bin",
+      "exists": true,
+      "same_sha256": true
+    },
+    {
+      "member": "Caltech101/flamingo_head/image_0007.bin",
+      "exists": true,
+      "same_sha256": true
+    },
+    {
+      "member": "Caltech101/lamp/image_0016.bin",
+      "exists": true,
+      "same_sha256": true
+    },
+    {
+      "member": "Caltech101/pigeon/image_0025.bin",
+      "exists": true,
+      "same_sha256": true
+    },
+    {
+      "member": "Caltech101/stegosaurus/image_0046.bin",
+      "exists": true,
+      "same_sha256": true
+    },
+    {
+      "member": "Caltech101/wrench/image_0027.bin",
+      "exists": true,
+      "same_sha256": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "cpu_tests": 3,
+  "passed": true,
+  "gpu_used": false,
+  "training_started": false,
+  "friend_machine_audit": "pending"
+}

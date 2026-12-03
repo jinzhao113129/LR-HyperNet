@@ -1,0 +1,6 @@
+【背景】再准备三个新单路SECNet组件，未改在跑任务，未启动训练。
+【我做完了】根目录D:\UserData\Desktop\学习\进组\codex_outputs。新包：secnet_trendcal_quick_20261201、secnet_php_quick_20261201、secnet_fdpoint_quick_20261201。汇总：secnet_fourth_components_20261201/交付说明.txt；每包README、problem_eval.txt、references.json、测试报告均有。
+【请审查】PointCRA原CUDA核斜率夹角与Python校准的纯Torch转写、history detach、真实center slot和回退；PHP矩阵索引坐标、16×16模式及实虚512维适配、分类头输入变化；FDConv作者算子抽取及540→270的1×1路径、2频段全保留、复制初始W/b、FP32边界。不得称完整原模型复现，原文分割或分类消融不可外推增益。
+【测试情况】各37项CPU（17新+20继承）通过，全部py语法、真实10240点CPU前向、轻量H5 SHA通过；以实际各delivery_verification.json中的文件数量为准。GPU反传/显存/吞吐/准确率未跑。
+【已知问题】层内算子历史不同于PointCRA原跨模块历史；PHP无确认官方实现，实虚拼接和分类头保留是适配；FDConv不含输入FBM且只FP32，性能需实测。
+【不要做】不改旧代码、数据、历史结果，不提交Git；不自动占用融合或三卡全量资源，先审查，不直接更新飞书。

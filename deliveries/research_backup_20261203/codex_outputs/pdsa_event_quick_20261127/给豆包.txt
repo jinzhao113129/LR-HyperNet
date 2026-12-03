@@ -1,0 +1,1 @@
+【我做完了】PDSA启发的四象限跨阶段结构修正，独立包位于codex_outputs/pdsa_event_quick_20261127。请只读审查pdsa_event.py、bundle/models/modules.py索引采集及FECNet.py递推接入。28项CPU测试通过；GPU未跑。不是原版PDSA复现，当前递推/MLP是事件适配。不要改其他快测或生产代码，不启动训练，不更新飞书。有问题另列。

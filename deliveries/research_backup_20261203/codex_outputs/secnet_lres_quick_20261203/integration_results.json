@@ -1,0 +1,23 @@
+{
+  "lres": {
+    "finite_five_steps": true,
+    "new_gradients": {
+      "conv_list.2.log_weight": 1.1670011281967163
+    },
+    "strict_reload_bitwise": true
+  },
+  "gyronorm": {
+    "finite_five_steps": true,
+    "new_gradients": {
+      "bn_local_list.2.bias": 2.4103686809539795
+    },
+    "strict_reload_bitwise": true
+  },
+  "channelrealloc": {
+    "finite_five_steps": true,
+    "new_gradients": {
+      "conv_list.2.decompose.weight": 0.06936277449131012
+    },
+    "strict_reload_bitwise": true
+  }
+}

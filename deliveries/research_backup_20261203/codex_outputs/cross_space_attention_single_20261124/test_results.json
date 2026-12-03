@@ -1,0 +1,6 @@
+{
+  "cpu_tests_passed": 17,
+  "training_started": false,
+  "mode": "single_hyperbolic_CSA",
+  "gpu_benchmark": "pending"
+}

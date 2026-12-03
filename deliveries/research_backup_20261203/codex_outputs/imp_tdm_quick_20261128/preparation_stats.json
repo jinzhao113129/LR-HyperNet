@@ -1,0 +1,19 @@
+{
+  "variant": "tdm",
+  "baseline_parameters": 13932553,
+  "parameters": 13934795,
+  "parameter_delta": 2242,
+  "delta_percent": 0.016091810309282195,
+  "new_parameters": {
+    "snn.tdm.0.coefficient": 2,
+    "snn.tdm.2.coefficient": 64,
+    "snn.tdm.4.coefficient": 128,
+    "snn.tdm.5.coefficient": 256,
+    "snn.tdm.7.coefficient": 256,
+    "snn.tdm.8.coefficient": 512,
+    "snn.tdm.9.coefficient": 512,
+    "snn.tdm.10.coefficient": 512
+  },
+  "alpha": [],
+  "gpu_smoke": "pending"
+}

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "rows_checked": {
+    "train": 14384,
+    "test": 934
+  },
+  "original_four_channels_unchanged": true,
+  "all_14384_training_rows_match_server": true,
+  "any_history_fraction": {
+    "train": [
+      0.783480668624861,
+      0.7598302041330646,
+      0.7598302856037958,
+      0.7598363144379171
+    ],
+    "test": [
+      0.7818906208177195
+    ]
+  },
+  "query_policy": "transformed_10ms_interval_lower_bound_v1",
+  "cache_manifest_sha256": "0e27eb69564a5648bcef8d98ff761cf3da56b0546e80a17bd830fcb943cde906",
+  "gpu_checked": false,
+  "training_started": false
+}

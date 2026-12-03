@@ -1,0 +1,103 @@
+{
+  "cpu_tests_passed": 20,
+  "gpu": "未运行：本机Torch为CPU版本",
+  "packets": {
+    "01_secnet_token_attention": {
+      "files_compiled": 15,
+      "manifest_checked": true,
+      "data_check": {
+        "job": "token",
+        "sources": "5e1c7f8d653253b225dac82524ec09323251a699881d8e79d6736673f39e5afc",
+        "data": {
+          "train": {
+            "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+            "count": 3596
+          },
+          "test": {
+            "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+            "count": 934
+          }
+        },
+        "batch": 8,
+        "seed": 42,
+        "epochs": 100,
+        "patience": 15,
+        "augment": 3,
+        "ema": 0.999,
+        "accum": 4
+      }
+    },
+    "02_secnet_imp_dual": {
+      "files_compiled": 15,
+      "manifest_checked": true,
+      "data_check": {
+        "job": "dual",
+        "sources": "203ee86d178fce73d1ba2dc331623fe72a91abee02449093edd9ef54e434d77c",
+        "data": {
+          "train": {
+            "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+            "count": 3596
+          },
+          "test": {
+            "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+            "count": 934
+          }
+        },
+        "batch": 8,
+        "seed": 42,
+        "epochs": 100,
+        "patience": 15,
+        "augment": 3,
+        "ema": 0.999,
+        "accum": 4
+      }
+    },
+    "03_secnet_muon": {
+      "files_compiled": 15,
+      "manifest_checked": true,
+      "data_check": {
+        "job": "muon",
+        "sources": "43ff4d49a7c6ff5f91fec5d3674413f1656c9606ef7bc4d430440f0a816ffb96",
+        "data": {
+          "train": {
+            "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+            "count": 3596
+          },
+          "test": {
+            "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+            "count": 934
+          }
+        },
+        "batch": 8,
+        "seed": 42,
+        "epochs": 100,
+        "patience": 15,
+        "augment": 3,
+        "ema": 0.999,
+        "accum": 4
+      }
+    }
+  },
+  "archives": {
+    "01_secnet_token_attention.zip": {
+      "bytes": 133252,
+      "sha256": "8fe8c18ff045e58b1f1033af7bbcedb70ab249aad826a1bb5c233a27f50fcd2a",
+      "crc": "passed"
+    },
+    "02_secnet_imp_dual.zip": {
+      "bytes": 133311,
+      "sha256": "adc189b7dac42c929b9c92ca3dd99555aa2fcca1a17c8cba4c2ae6305b95975d",
+      "crc": "passed"
+    },
+    "03_secnet_muon.zip": {
+      "bytes": 132968,
+      "sha256": "c516dd538e75ae6595a0096a40b4cc21b45b8088349e42434e0739b23be55e59",
+      "crc": "passed"
+    },
+    "lightweight_data_3596_934.zip": {
+      "bytes": 750113736,
+      "sha256": "3d863c06d45665521f191a2fd5d4da8e69817c99647639e2d1519a31a0dc0a3f",
+      "crc": "passed"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "model_file_pairs": {
+    "FECNet.py": {
+      "quick_sha256": "8f4f44333fd39d275b58a5101f76b34b333cb3b7ad1f67458e8910dff76f1aa3",
+      "full_sha256": "8f4f44333fd39d275b58a5101f76b34b333cb3b7ad1f67458e8910dff76f1aa3",
+      "identical": true
+    },
+    "modules.py": {
+      "quick_sha256": "335d54d5938e538321d74a32f6cbd542097978ee04f0c4cadea9f9415245cb4f",
+      "full_sha256": "335d54d5938e538321d74a32f6cbd542097978ee04f0c4cadea9f9415245cb4f",
+      "identical": true
+    },
+    "local_remote_grouper.py": {
+      "quick_sha256": "ae8442364c6a9ae4c5885e287befdc919c1f52e0090b566afdae9e5afd7b891a",
+      "full_sha256": "ae8442364c6a9ae4c5885e287befdc919c1f52e0090b566afdae9e5afd7b891a",
+      "identical": true
+    },
+    "local_remote_grouper_v2.py": {
+      "quick_sha256": "f2316d806dd7d951cedc78176e02cec970727fd0d49537efc623718c240cef9c",
+      "full_sha256": "f2316d806dd7d951cedc78176e02cec970727fd0d49537efc623718c240cef9c",
+      "identical": true
+    }
+  },
+  "gate_ast_identical": true,
+  "scope": "本地交付快照，不替代朋友机器实际版本核查",
+  "friend_stage2_summary": {
+    "scores": {
+      "window_0": {
+        "correct": 1355,
+        "total": 1742,
+        "accuracy": 77.7841561423651
+      },
+      "window_1": {
+        "correct": 1347,
+        "total": 1742,
+        "accuracy": 77.32491389207807
+      },
+      "window_2": {
+        "correct": 1326,
+        "total": 1742,
+        "accuracy": 76.11940298507463
+      },
+      "probability_mean": {
+        "correct": 1392,
+        "total": 1742,
+        "accuracy": 79.9081515499426
+      },
+      "learned_head": {
+        "correct": 1400,
+        "total": 1742,
+        "accuracy": 80.36739380022962
+      }
+    },
+    "versus_learned_head": {
+      "window_0": {
+        "first_only_correct": 57,
+        "second_only_correct": 102,
+        "exact_two_sided_p": 0.00044734751745370376,
+        "exploratory": true,
+        "delta_pp": -2.5832376578645153,
+        "paired_bootstrap_95_pp": [
+          -4.075774971297359,
+          -1.1481056257175661
+        ]
+      },
+      "window_1": {
+        "first_only_correct": 46,
+        "second_only_correct": 99,
+        "exact_two_sided_p": 1.2750518826770136e-05,
+        "exploratory": true,
+        "delta_pp": -3.042479908151549,
+        "paired_bootstrap_95_pp": [
+          -4.305396096440873,
+          -1.7221584385763489
+        ]
+      },
+      "window_2": {
+        "first_only_correct": 47,
+        "second_only_correct": 121,
+        "exact_two_sided_p": 1.0380897634971159e-08,
+        "exploratory": true,
+        "delta_pp": -4.247990815154992,
+        "paired_bootstrap_95_pp": [
+          -5.7405281285878305,
+          -2.8702640642939152
+        ]
+      },
+      "probability_mean": {
+        "first_only_correct": 45,
+        "second_only_correct": 53,
+        "exact_two_sided_p": 0.479692499567487,
+        "exploratory": true,
+        "delta_pp": -0.45924225028701926,
+        "paired_bootstrap_95_pp": [
+          -1.5499425947187142,
+          0.6314580941446613
+        ]
+      }
+    },
+    "provenance": {
+      "stage1_completed_epoch": 45,
+      "input_sha256": {
+        "/remote-home/fubaoheng/hgate_full_offline_20261123/runs/stage2_early_best_ep45/stage1_snapshot.pth": "02784116afb4bfae774679c0f345ec3841a6a82f9acdf1293a0aea71296f4c2f",
+        "/remote-home/fubaoheng/hgate_full_offline_20261123/runs/stage2_early_best_ep45/head/last_head.pth": "34cefcbd3fc79f7add631029efb81927efeaf902ae7323f1dc22a947f2fbce89",
+        "/remote-home/fubaoheng/hgate_full_offline_20261123/runs/stage2_early_best_ep45/features/source.json": "c55d229f0be69237aac35ed01445e191a457bac74edbed72e0f6e16b5cedd9db",
+        "/remote-home/fubaoheng/hgate_full_offline_20261123/runs/stage2_early_best_ep45/features/test.h5": "d6e7ceb8ded02cc1189e83d26f42425252182bd2c9d1d9ae6553382bdacc1abd"
+      },
+      "script_sha256": "3663ff7966736770cfc6b27e4e720e8a47c85d0d41a62e3b29a330690d593453",
+      "device": "cpu",
+      "no_training": true,
+      "features_reused": true,
+      "inference_batch": 128
+    },
+    "oracle_any_window_correct": 1482,
+    "oracle_warning": "使用真标签的诊断上限，不是可部署结果",
+    "bootstrap": {
+      "repeats": 2000,
+      "seed": 42,
+      "unit": "original_record"
+    },
+    "tests": "探索性比较，未校正多重检验，不据测试集反复调参"
+  },
+  "full_train_source_sha256": "c2d4738b59c0346a297137cb1316e7ae337729eafd432b87764f4ad861ef05cf"
+}

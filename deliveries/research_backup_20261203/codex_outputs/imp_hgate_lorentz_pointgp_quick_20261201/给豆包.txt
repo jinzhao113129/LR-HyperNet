@@ -1,0 +1,1 @@
+新增PointGP四组件融合快测，目录D:\UserData\Desktop\学习\进组\codex_outputs\imp_hgate_lorentz_pointgp_quick_20261201。请审查归一化组坐标与FFT后特征的对应、末阶段聚合几何参数显式传递、三层门控→末层Lorentz串联、16步TET监督。8项CPU和真实10240点CPU前向通过；GPU未验收。原在跑包和全量包未改，不直接训练、不提交Git。

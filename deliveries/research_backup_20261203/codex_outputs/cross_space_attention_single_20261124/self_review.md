@@ -1,0 +1,1 @@
+单组改动复核：队列只循环hyperbolic；测速只循环hyperbolic；仍保留三种batch选择。无匹配对照，不执行原三臂McNemar终点。17项CPU测试通过；GPU尚待融合结束。

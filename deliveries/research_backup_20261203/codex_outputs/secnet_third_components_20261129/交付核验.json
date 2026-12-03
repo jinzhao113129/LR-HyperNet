@@ -1,0 +1,20 @@
+{
+  "graphsmooth": {
+    "file": "secnet_graphsmooth_quick_20261129.zip",
+    "sha256": "ed688e7f0530e14b40d8a2c0917c1bdbb1e0d8754392688a939c78aa62e69d0e",
+    "bytes": 210453,
+    "entries": 39
+  },
+  "geoprime": {
+    "file": "secnet_geoprime_quick_20261129.zip",
+    "sha256": "5f3a414a929de0a6f97935e15fe0ccd8b46b6fc125405dcb1dc6c26da8ba3689",
+    "bytes": 209673,
+    "entries": 39
+  },
+  "gatedconv": {
+    "file": "secnet_gatedconv_quick_20261129.zip",
+    "sha256": "97ed1a43fc0503df8e0fde5f0517c87951f72a90572e587b2c71626d5dcc76c2",
+    "bytes": 209714,
+    "entries": 39
+  }
+}

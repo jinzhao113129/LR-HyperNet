@@ -1,0 +1,17 @@
+{
+  "trendcal": {
+    "zip": "secnet_trendcal_quick_20261201.zip",
+    "sha256": "5eaa5873f3b3f49642a8d0bd958e6619f92b4f8d82e220e06332fdf82a85b1bb",
+    "bytes": 235928
+  },
+  "php": {
+    "zip": "secnet_php_quick_20261201.zip",
+    "sha256": "4823b6cc58c2cf6ff50476b69330ab5e69eb36b368e9755f116d3581139e4f01",
+    "bytes": 235482
+  },
+  "fdpoint": {
+    "zip": "secnet_fdpoint_quick_20261201.zip",
+    "sha256": "efeafb225c0d50d6230f5cd089718076e1f9a023a65e44c9552599d1c24f30ec",
+    "bytes": 235772
+  }
+}

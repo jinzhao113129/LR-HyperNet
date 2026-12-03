@@ -1,0 +1,40 @@
+{
+  "packages": {
+    "sdna_hgate_dual_quick_20261128": {
+      "passed": true,
+      "tests_run": 32,
+      "new_sdna_tests": 12,
+      "inherited_regression_tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 17.652529999999388,
+      "gpu_smoke": "NOT RUN",
+      "training": "NOT RUN"
+    },
+    "lorentz_replace_quick_20261128": {
+      "passed": true,
+      "tests_run": 32,
+      "new_lorentz_tests": 12,
+      "inherited_regression_tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 2.959735999998884,
+      "gpu_smoke": "NOT RUN",
+      "training": "NOT RUN"
+    }
+  },
+  "syntax_files": {
+    "sdna": 29,
+    "lorentz": 22
+  },
+  "gpu_smoke": "NOT RUN",
+  "training": "NOT RUN",
+  "linux_launcher_execution": "NOT RUN",
+  "single_lorentz_zip": {
+    "archive": "codex_outputs\\lorentz_replace_quick_20261128.zip",
+    "bytes": 177135,
+    "sha256": "27c32c9c01e2658c3e9671e0052bc3bcaa1cedecf6c0c83aa0598c4e223f681f",
+    "entries": 33,
+    "crc_ok": true
+  }
+}

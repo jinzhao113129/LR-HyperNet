@@ -1,0 +1,41 @@
+单路SECNet三个新组件：实验问题与冻结方案
+日期：2026年11月29日
+
+用户最新要求：不改SNN分支，继续做SECNet单路。这三项是三个独立替换实验，不互相叠加，不修改当前已启动的SDNA双分支或Lorentz实验，不自动启动训练，不提交Git。
+
+共同问题：现有SECNet在相同输入和训练预算下，分别改变邻域汇总、局部归一化、中心序列谱滤波，能否改善分类？三个位置不同，不为覆盖位置而宣称三者一定有效。
+
+1. 差分邻域聚合（Differential Transformer启发，ICLR 2025）
+来源：https://arxiv.org/abs/2410.05258
+正式论文：https://proceedings.iclr.cc/paper_files/paper/2025/file/00b67df24009747e8bbed4c2c6f9c825-Paper-Conference.pdf
+官方：https://github.com/microsoft/unilm/tree/master/Diff-Transformer
+原文：两张softmax注意力相减，以可学习lambda控制差分；RMS与固定尺度修正输出。原文主要在语言任务验证，不提供事件点云的独立涨分证据。
+本轮：仅替换最后阶段24邻居汇总。Query来自该组特征均值，K来自邻居特征，2×32维Q/K，共享原特征作为V；不增加V/out投影，不用RoPE、因果掩码、多头/GQA。lambda沿用原指数参数化及depth=2初值，RMS使用eps1e-5和可学习通道尺度。
+这是单查询、非因果局部池化适配，不是完整DIFF Transformer，不把负权重重新softmax，也不宣称差分一定能过滤噪声。
+风险：lambda指数可能失稳；RMS可能改变幅值语义；新增Q/K也会影响表现，因此准确率结果首先归于整块替换，不能单独归于相减。
+
+2. 局部Derf（Stronger Normalization-Free Transformers，CVPR 2026）
+来源：https://arxiv.org/abs/2512.10938
+官方：https://github.com/zlab-princeton/Derf
+原文：gamma*erf(alpha*x+shift)+beta，alpha/shift为标量，gamma/beta逐通道；默认alpha=.5、shift=0。ViT-B的ImageNet比较为LN82.3%、Derf82.8%，不是事件数据结果。
+本轮：只替换末阶段local MLP内部两个BN和后续bn_local，共3处。GELU、残差、全局BN、输入BN、分类器BN、两段傅里叶均保留。没有增加跨中心交互，也不是双曲变换。
+风险：原文主要替换LN/RMSNorm，本次BN迁移可能改变训练与验证分布，不预先认定小batch统计就是问题来源。不调整学习率或依据测试集扫alpha。
+
+3. 自适应谱滤波（TSLANet Adaptive Spectral Block启发，ICML 2024）
+来源：https://arxiv.org/abs/2404.08472
+正式论文：https://proceedings.mlr.press/v235/eldele24a.html
+官方：https://github.com/emadeldeen24/TSLANet
+原文：频谱能量除以每样本频率能量中位数后，按学习阈值产生掩码；两套复权重分别处理全谱和掩码谱。阈值使用作者STE，后向不是硬阈值的真实数学导数。完整论文还含卷积交互与自监督，本包不包含这些。
+本轮：只替换最后阶段fft_temporal_list[-1]的滤波。保留原SECNet逐频率复权重；额外C维复权重置零、阈值初值.5。作者额外权重随机初始化、阈值随机初始化，这是明确的适配差异。初始原前向保持，额外权重开始学习后阈值才获得有效分类梯度。
+掩码是高归一化能量模式，不是按频率索引截取“高频”，不能声称完全删除噪声。中心轴沿用原索引，不重新排序，不赋予原始连续事件时间或物理频率含义。保留FFT只是结构保留，不代表原频率响应不变。
+风险：中位数很小时掩码可能接近全1；硬阈值有代理梯度偏差。需记录实际掩码比例/阈值及额外复权重，不在测试集调阈值。
+
+查重：本地codex_outputs和fork_ai2/notes按Derf、TSLANet/ASB、Differential Transformer/差分注意力检索未发现同题实现/结果。这是本地查重，不保证所有远端历史从未做过。历史CSA、PEConv、门控、GF-Core不视为这些候选的同题结果。
+
+固定协议：train3596/test934、10240点、原增强3→14384训练条目；seed42；AdamW lr.001/wd.0001；Cosine100；100轮上限/15轮raw无提升早停；EMA.999；默认batch8/累积4，有效batch32；正式训练前测4/8/16显存吞吐，保留10%余量。保持label smoothing正确类.8、其他.2/100。无外部预训练、新损失或新增强。
+
+验收：公式/作者算子前后向核对、单样本隔离、关闭路径原FECNet逐位一致、真实小输入SECNet五步梯度、模型/优化器/调度/EMA/RNG恢复，以及GPU实际10240点五步冒烟。GPU未做的一律标待验收。运行端输出参数、同步单步耗时、峰值显存、新旧参数梯度及机制诊断。
+
+主结果：固定seed42、固定batch评估best/last×raw/EMA，保存934条预测。训练日志最高不代替固定复评。只有匹配代码/数据/协议的单路基础组才可算净增益；历史58.565、双曲门控66.06、SDNA双分支均不是自动匹配对照。不自行新增用户此前取消的基础训练。单种子先作筛选，有效候选之后补三种子确认。
+
+准备交付边界：代码、README、source_manifest、expected_data、参考源码/commit、CPU报告、GPU冒烟/测速和训练评估入口。包不含数据/权重/环境。没有远端PID或GPU实测证明时，不能报告正在跑、GPU通过或预计提点。

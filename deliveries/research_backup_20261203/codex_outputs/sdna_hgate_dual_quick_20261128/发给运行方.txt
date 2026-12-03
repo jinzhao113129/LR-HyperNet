@@ -1,0 +1,7 @@
+这次是新的组合快测：SECNet加双曲门控，另一路从IMP-SNN换成Linear SDNA。用之前同一份3596/934、10240点轻量H5，不用全量数据，也不需要预训练权重。
+
+压缩包解压后先看README，替换PY、DATA、OUT和GPU路径。先运行CPU验证和check，再用benchmark_gpu.py测batch4/8/16；选通过且最快的一组，固定batch后再启动训练。
+
+训练还是100轮、15轮无提升早停、增强3、有效batch32、EMA0.999、seed42。CPU测试已过，GPU显存和速度尚未测，不能跳过冒烟。本次没有自动给服务器启动任务。
+
+结果目录用新名字，不覆盖旧IMP实验。最后回传evaluation.json、metrics.jsonl、四份预测、冒烟测速记录和console日志，保留best/last权重。

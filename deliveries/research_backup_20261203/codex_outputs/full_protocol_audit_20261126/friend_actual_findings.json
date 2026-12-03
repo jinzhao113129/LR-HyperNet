@@ -1,0 +1,11 @@
+{
+  "saved_training_code_matches_returned_hashes": true,
+  "data_manifest_matches": true,
+  "feature_backbone_matches": true,
+  "frozen_model_mismatches": [],
+  "effective_batch": 36,
+  "syncbn_batch": 12,
+  "skipped": 0,
+  "latest_reported_epoch": 55,
+  "full_h5_rehash_performed": false
+}

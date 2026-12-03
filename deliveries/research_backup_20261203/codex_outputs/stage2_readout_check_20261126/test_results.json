@@ -1,0 +1,9 @@
+{
+  "cpu_unit_tests": 8,
+  "passed": true,
+  "synthetic_end_to_end": true,
+  "synthetic_records": 2,
+  "strict_delivery_restore": true,
+  "real_1742_record_run": "not_run",
+  "no_gpu": true
+}

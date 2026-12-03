@@ -1,0 +1,820 @@
+{
+  "total_files": 39680,
+  "groups": {
+    "downloaded_or_derived_analysis_results": 41,
+    "local_generated_report_or_analysis": 401,
+    "isolated_experiment_snapshot_or_package": 147,
+    "root_project_note_or_reference": 17,
+    "early_or_parallel_reference_project": 167,
+    "separate_event_software_testing_project_not_secnet_mainline": 1127,
+    "separate_event_detection_project_with_shared_raw_data": 36342,
+    "historical_tools_and_reconstruction_mixed": 141,
+    "maintained_research_repository": 579,
+    "full_training_delivery": 26,
+    "development_model_and_tool_sources": 44,
+    "embedded_official_reference_copy": 62,
+    "official_repository_checkout": 54,
+    "paper_or_reference_material_not_project_result": 258,
+    "other_local_event_dataset_or_checkpoint": 15,
+    "raw_dataset_archive": 2,
+    "local_dataset_or_checkpoint_copy": 33,
+    "external_paper_library_mixed_topics": 224
+  },
+  "repositories": [
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\SECNet_official",
+      "origin": "https://github.com/rhwxmx/SECNet_ICML.git",
+      "head": "0638bb18776f5cdb44912770f8f117c96e59b684",
+      "branch": "main",
+      "cached_origin_main": "0638bb18776f5cdb44912770f8f117c96e59b684",
+      "tracked_change_entries": 3,
+      "untracked_entries": 0,
+      "verification": "local_metadata_only_not_live_remote"
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\SECNet_ICML",
+      "origin": "https://gh-proxy.com/https://github.com/rhwxmx/SECNet_ICML.git",
+      "head": "0638bb18776f5cdb44912770f8f117c96e59b684",
+      "branch": "main",
+      "cached_origin_main": "0638bb18776f5cdb44912770f8f117c96e59b684",
+      "tracked_change_entries": 3,
+      "untracked_entries": 0,
+      "verification": "local_metadata_only_not_live_remote"
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic",
+      "origin": "https://github.com/jinzhao113129/LR-HyperNet.git",
+      "head": "4a417d67d9590ce72ed0d9d78d6de1aaa00c8ff0",
+      "branch": "main",
+      "cached_origin_main": "42edf8996af6b2281a0bd61cc89d3f4b7ddd5c69",
+      "tracked_change_entries": 12,
+      "untracked_entries": 41,
+      "verification": "local_metadata_only_not_live_remote"
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\EventContrast_clone_test",
+      "origin": "https://github.com/ChiangYuhsin/EventContrast.git",
+      "head": "5b1b565f4c7061e22caa8209b58785cab3da07ae",
+      "branch": "main",
+      "cached_origin_main": "5b1b565f4c7061e22caa8209b58785cab3da07ae",
+      "tracked_change_entries": 4,
+      "untracked_entries": 0,
+      "verification": "local_metadata_only_not_live_remote"
+    }
+  ],
+  "h5": [
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\eventcontract\\data\\samples\\val_night_011_td.h5",
+      "bytes": 13754837,
+      "datasets": {},
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\data\\dvsgesture\\test.h5",
+      "bytes": 111822728,
+      "datasets": {
+        "data": {
+          "shape": [
+            6803,
+            1024,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            6803
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            6803
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 10,
+      "mark_unique": 264,
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\data\\dvsgesture\\train.h5",
+      "bytes": 431835640,
+      "datasets": {
+        "data": {
+          "shape": [
+            26314,
+            1024,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            26314
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            26314
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 10,
+      "mark_unique": 1078,
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\data\\dvsgesture\\test.h5",
+      "bytes": 111822728,
+      "datasets": {
+        "data": {
+          "shape": [
+            6803,
+            1024,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            6803
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            6803
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 10,
+      "mark_unique": 264,
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\data\\dvsgesture\\train.h5",
+      "bytes": 431835640,
+      "datasets": {
+        "data": {
+          "shape": [
+            26314,
+            1024,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            26314
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            26314
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 10,
+      "mark_unique": 1078,
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\数据集\\CIFAR10DVS\\data_aug\\test.h5",
+      "bytes": 4100960312,
+      "datasets": {
+        "data": {
+          "shape": [
+            25002,
+            10240,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            25002
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            25002
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 10,
+      "mark_unique": 2000,
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\数据集\\CIFAR10DVS\\data_aug\\train.h5",
+      "bytes": 49123849464,
+      "datasets": {
+        "data": {
+          "shape": [
+            299739,
+            10240,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            299739
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            299739
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 10,
+      "mark_unique": 8000,
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\数据集\\CIFAR10DVS\\data_noaug\\test.h5",
+      "bytes": 3280973784,
+      "datasets": {
+        "data": {
+          "shape": [
+            24984,
+            8192,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            24984
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            24984
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 10,
+      "mark_unique": 2000,
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\数据集\\CIFAR10DVS\\data_noaug\\train.h5",
+      "bytes": 13105249272,
+      "datasets": {
+        "data": {
+          "shape": [
+            99931,
+            8192,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            99931
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            99931
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 10,
+      "mark_unique": 8000,
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\数据集\\DVSGeture\\data\\test.h5",
+      "bytes": 111822728,
+      "datasets": {
+        "data": {
+          "shape": [
+            6803,
+            1024,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            6803
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            6803
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 10,
+      "mark_unique": 264,
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\数据集\\DVSGeture\\data\\train.h5",
+      "bytes": 431835640,
+      "datasets": {
+        "data": {
+          "shape": [
+            26314,
+            1024,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            26314
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            26314
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 10,
+      "mark_unique": 1078,
+      "attrs_names": []
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\data\\test(1).h5",
+      "bytes": 157412304,
+      "datasets": {
+        "data": {
+          "shape": [
+            934,
+            10240,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            934
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            934
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 101,
+      "mark_unique": 934,
+      "attrs_names": [],
+      "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f"
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\data\\test(2).h5",
+      "bytes": 157412304,
+      "datasets": {
+        "data": {
+          "shape": [
+            934,
+            10240,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            934
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            934
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 101,
+      "mark_unique": 934,
+      "attrs_names": [],
+      "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f"
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\data\\test.h5",
+      "bytes": 157412304,
+      "datasets": {
+        "data": {
+          "shape": [
+            934,
+            10240,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            934
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            934
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 101,
+      "mark_unique": 934,
+      "attrs_names": [],
+      "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f"
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\data\\train(1).h5",
+      "bytes": 592701160,
+      "datasets": {
+        "data": {
+          "shape": [
+            3596,
+            10240,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            3596
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            3596
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 101,
+      "mark_unique": 3596,
+      "attrs_names": [],
+      "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495"
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\data\\train(2).h5",
+      "bytes": 592701160,
+      "datasets": {
+        "data": {
+          "shape": [
+            3596,
+            10240,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            3596
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            3596
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 101,
+      "mark_unique": 3596,
+      "attrs_names": [],
+      "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495"
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\data\\train.h5",
+      "bytes": 592701160,
+      "datasets": {
+        "data": {
+          "shape": [
+            3596,
+            10240,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            3596
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            3596
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 101,
+      "mark_unique": 3596,
+      "attrs_names": [],
+      "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495"
+    },
+    {
+      "path": "D:\\数据集\\NCaltech\\data_old\\test.h5",
+      "bytes": 138615921,
+      "datasets": {
+        "data": {
+          "shape": [
+            3572,
+            8192,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            3572
+          ],
+          "dtype": "int64"
+        },
+        "mark": {
+          "shape": [
+            3572
+          ],
+          "dtype": "int64"
+        }
+      },
+      "label_unique": 91,
+      "mark_unique": 341,
+      "attrs_names": [],
+      "sha256": "02d1533c9673962f613a1db7f21c46e9d21befe46cc71406f52b73385e6364a4"
+    },
+    {
+      "path": "D:\\数据集\\NCaltech(4)\\data\\test.h5",
+      "bytes": 157412304,
+      "datasets": {
+        "data": {
+          "shape": [
+            934,
+            10240,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            934
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            934
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 101,
+      "mark_unique": 934,
+      "attrs_names": [],
+      "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f"
+    },
+    {
+      "path": "D:\\数据集\\NCaltech(4)\\data\\train.h5",
+      "bytes": 592701160,
+      "datasets": {
+        "data": {
+          "shape": [
+            3596,
+            10240,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "label": {
+          "shape": [
+            3596
+          ],
+          "dtype": "int16"
+        },
+        "mark": {
+          "shape": [
+            3596
+          ],
+          "dtype": "int16"
+        }
+      },
+      "label_unique": 101,
+      "mark_unique": 3596,
+      "attrs_names": [],
+      "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495"
+    }
+  ],
+  "duplicate_source_groups": [
+    {
+      "sha256_lf_normalized": "f2316d806dd7d951cedc78176e02cec970727fd0d49537efc623718c240cef9c",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_20261123\\bundle\\models\\local_remote_grouper_v2.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_single_20261124\\bundle\\models\\local_remote_grouper_v2.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_v1_1_20261124\\bundle\\models\\local_remote_grouper_v2.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\hgate_cosine_quick_20261123\\bundle\\models\\local_remote_grouper_v2.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\tore_history_quick_20261125\\bundle\\models\\local_remote_grouper_v2.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\deliveries\\hgate_full_offline\\frozen\\models\\local_remote_grouper_v2.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\local_remote_grouper_v2.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "335d54d5938e538321d74a32f6cbd542097978ee04f0c4cadea9f9415245cb4f",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_20261123\\bundle\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_single_20261124\\bundle\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_v1_1_20261124\\bundle\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\hgate_cosine_quick_20261123\\bundle\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\tore_history_quick_20261125\\bundle\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\deliveries\\hgate_full_offline\\frozen\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\modules.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "2fbee5250794a48a5c28d473da57b4a02f95faef2eb9b11e7016752d22a9feaa",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_single_20261124\\bundle\\models\\FECNet.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_v1_1_20261124\\bundle\\models\\FECNet.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "47d443a7973c02faf5ed53b2e300fc996570319feeff71be240aabe558f80cdb",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_single_20261124\\bundle\\tools\\train_frequency_ncaltech.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_v1_1_20261124\\bundle\\tools\\train_frequency_ncaltech.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "8f4f44333fd39d275b58a5101f76b34b333cb3b7ad1f67458e8910dff76f1aa3",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\hgate_cosine_quick_20261123\\bundle\\models\\FECNet.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\deliveries\\hgate_full_offline\\frozen\\models\\FECNet.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\FECNet.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "377d8066ee31cbe55511657d8dbfe31262d42de3885489258e416434060846d1",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\hgate_cosine_quick_20261123\\bundle\\stage2\\stage2_modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\stage2_modules.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "f5867c40e33c195a21fbc4be2dd8c96b1835f4ac0c2e58899d24b0d2a78fb167",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\hgate_cosine_quick_20261123\\bundle\\stage2\\stage2_train.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\stage2_train.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "1417ef3eb815086501a7df95617dec2423d8f28896dc4843e14ede51da8fdbf3",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\hgate_cosine_quick_20261123\\bundle\\tools\\train_frequency_ncaltech.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\train_frequency_ncaltech.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "374b49b79edd8e6da410a0e1865a0e1a49ad4659da26ec36135b298bac92a880",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\code\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\code\\secnet-official\\models\\modules.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "8f1ea6898af48bdca9b32a68b3d240d11e090c91a1aaf171a39e7bea87436e09",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet\\train_frequency.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\code\\secnet-official\\train_frequency.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "ee73cfa1ef4e2e291e6f0d76305de2a3d7f6cd6868012ffa2fb4017210d14d4d",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\dataprocess\\generate_ncaltech101.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\dataprocess\\generate_ncaltech101.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_ICML\\dataprocess\\generate_ncaltech101.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_official\\dataprocess\\generate_ncaltech101.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "7e0db50786f65ef5f4e4a2188b02fe760aa2692b88b171ed9d65d3b766c7b1da",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\DHP19\\models\\FECNet.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\DHP19\\models\\FECNet.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_ICML\\DHP19\\models\\FECNet.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_official\\DHP19\\models\\FECNet.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "ed2cf0cc80157e0b43ff786ce14fa03b3a50229cbf606cf7a64964f1fba9f455",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\DHP19\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\DHP19\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_ICML\\DHP19\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_official\\DHP19\\models\\modules.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "955035ebc82274d9707535d30533679926aa33ab91289deb6688ed2efe507726",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\models\\FECNet.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\models\\FECNet.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "3f6215cf6eb51dc1ae29db399cc267a35c2b9ec5124596abbf66cefa00762021",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\models\\modules.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "ef56e1a730b13fb054c1e00a702d226582acb4c506ae3afcff67fde5091a45be",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet\\SECNet\\train_frequency.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\SECNet_official\\SECNet\\train_frequency.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "fdafc7320770219942ea474460a439fefb8f8627e2c38288ec0f8d8065fe0c16",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_ICML\\models\\FECNet.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_official\\models\\FECNet.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "b1e5d9c52f155cf0340288adb49accc683949262977609316931649bf57eb375",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_ICML\\models\\modules.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_official\\models\\modules.py"
+      ]
+    },
+    {
+      "sha256_lf_normalized": "008c9c0032661b594fd60bf8ed6bb62ec652c712453a01a4a52bb1c72ccee9e6",
+      "paths": [
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_ICML\\train_frequency.py",
+        "D:\\UserData\\Desktop\\学习\\进组\\SECNet_official\\train_frequency.py"
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_20261123",
+      "manifest_exists": true,
+      "verified": 10,
+      "mismatches": []
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_v1_1_20261124",
+      "manifest_exists": true,
+      "verified": 24,
+      "mismatches": []
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\cross_space_attention_single_20261124",
+      "manifest_exists": true,
+      "verified": 24,
+      "mismatches": []
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\hgate_cosine_quick_20261123",
+      "manifest_exists": true,
+      "verified": 13,
+      "mismatches": []
+    },
+    {
+      "path": "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\tore_history_quick_20261125",
+      "manifest_exists": true,
+      "verified": 29,
+      "mismatches": []
+    }
+  ],
+  "unchanged_original_files": true,
+  "remote_claims_status": "HPC/GitHub locations supplied by user; not independently queried this run"
+}

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "job": "kac",
+  "source_manifest_sha256": "204c9f8edb03b6fd27583ffde6a39710bdb1ff66573a03cfa644b7e602afacb7",
+  "data": {
+    "train": {
+      "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+      "count": 3596
+    },
+    "test": {
+      "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+      "count": 934
+    }
+  },
+  "shape": [
+    1,
+    101
+  ],
+  "finite": true,
+  "seconds": 3.6335489000193775,
+  "parameters": 2314100,
+  "diagnostics": {},
+  "gpu_tested": false,
+  "training_started": false
+}

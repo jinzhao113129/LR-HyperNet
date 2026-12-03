@@ -1,0 +1,32 @@
+{
+  "hypangle": {
+    "paper": "https://proceedings.mlr.press/v258/fonio25a.html",
+    "repository": "https://github.com/samuelefonio/HPEC",
+    "commit": "ed38258a19954881e810a6727f40e75f4f3de523",
+    "files": [
+      "models.py",
+      "utils.py",
+      "entailment.py"
+    ],
+    "adaptation": "Correct per-sample exterior angle cosine + original smoothed CE; not original HPEC hinge/Backclip; fixed regular simplex prototypes without text or pretrained weights."
+  },
+  "dualnorm": {
+    "paper": "https://arxiv.org/abs/2207.06324",
+    "publication": "IJCNN 2023 Oral",
+    "repository": "https://github.com/ShenZheng2000/PointNorm-for-Point-Cloud-Analysis",
+    "commit": "7de801a3a64e8f7825b5c13c997fbd058a3be118",
+    "file": "classification_ModelNet40/models/PointNorm.py",
+    "adaptation": "PN then RPN with local mean/global std, learned features only, original feature KNN and FPS retained."
+  },
+  "pointmil": {
+    "paper": "https://openaccess.thecvf.com/content/ICCV2025/papers/De_Vries_Interpretable_point_cloud_classification_using_multiple_instance_learning_ICCV_2025_paper.pdf",
+    "project": "https://sentinal4d.github.io/PointMIL/",
+    "repository": "https://github.com/Sentinal4D/PointMIL",
+    "commit": "cd7ae083e78fd63293547152ac664bac807f2355",
+    "files": [
+      "pointmil/pooling/conjunctive.py",
+      "pointmil/pooling/_common.py"
+    ],
+    "adaptation": "Conjunctive pooling, non_linear_v1 classifier; no 3D positional/context KNN; independent equation implementation, no official runtime imports."
+  }
+}

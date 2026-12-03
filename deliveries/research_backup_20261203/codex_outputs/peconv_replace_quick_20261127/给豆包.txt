@@ -1,0 +1,1 @@
+请只读审查PEConv启发替换包：peconv_event.py，modules.py的中心/邻居元数据，FECNet.py跳过SFA/AGG路径。22项CPU通过，GPU未跑。复用特征KNN而非原文空间KNN，绕过旧归一化/拼接，不能称为单SFA替换或原版复现。重点检查中心索引、旧SFA/AGG移除、FPS缩放有效梯度变化。不要改原仓库、其他包、训练队列，不启动训练、不更新飞书。

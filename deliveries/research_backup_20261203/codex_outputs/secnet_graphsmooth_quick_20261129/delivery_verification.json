@@ -1,0 +1,39 @@
+{
+  "tests": {
+    "passed": true,
+    "tests_run": 36,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 10.249261599994497,
+    "gpu_smoke": "NOT RUN",
+    "training": "NOT RUN"
+  },
+  "python_files": 26,
+  "full_size_cpu": {
+    "job": "graphsmooth",
+    "passed": true,
+    "input_shape": [
+      1,
+      4,
+      10240
+    ],
+    "output_shape": [
+      1,
+      101
+    ],
+    "cpu_forward_seconds": 3.077498700004071,
+    "parameters": 1925849,
+    "baseline_parameters": 1925849,
+    "diagnostics": {
+      "local_grouper_list.2": {
+        "unique_neighbor_fraction": 1.0
+      }
+    },
+    "gpu_smoke": "NOT RUN",
+    "accuracy": "NOT EVALUATED",
+    "note": "One real 10240-point sample CPU eval forward, no full-size backward."
+  },
+  "data_check": "run.py check passed; SHA and3596/934 matched",
+  "gpu_smoke": "NOT RUN",
+  "training": "NOT RUN"
+}

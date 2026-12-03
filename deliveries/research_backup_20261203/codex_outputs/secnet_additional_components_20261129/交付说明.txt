@@ -1,0 +1,14 @@
+第二批三个单路SECNet组件，2026-11-29
+
+1. ECE：PointEvent输入事件坐标编码，替换embed_dim。
+2. ACPE：PointEvent空间/时间分离局部编码，旧embed后接入。
+3. AttenFeed：On the Necessity of Attention–FFN Split in Vision Transformers，替换末阶段局部MLP。
+对应两篇2026预印本，不是三篇论文。每包独立，不叠加，不加SNN或双曲门控，不重开选点。
+
+每包39项CPU测试通过（同一19项新测试+20项继承测试），真实轻量H5 SHA核对、真实10240点单条CPU前向通过。参数量：ECE1976473，ACPE2000025，AttenFeed1926659；基线1925849。没有运行GPU冒烟、测速、训练或准确率评估。
+
+解压各包，按README替换PY/DATA/OUT/GPU绝对路径。数据仍用轻量3596/934、10240点。先verify_cpu与check，再benchmark_gpu测4/8/16，选满足10%显存余量的batch，再显式train。每包独立OUT。不要占用当前双分支及Lorentz任务的卡。
+
+100轮上限、15轮raw无提升早停、seed42、增强3、AdamW、EMA0.999，有效batch32。最终best/last×raw/EMA固定种子复评并保存逐样本预测。ZIP不含数据、权重或环境。
+
+注意：ECE使用Morton空间序而非严格因果序；极性乘积不是通用同极性标志。ACPE同格均值后回映全部事件，属于迁移适配。AttenFeed按论文式4实现，无可核实官方代码，不称完整uViT复现。GPU数值稳定性与效率待运行端验收，论文消融增益不等于本项目预期提升。

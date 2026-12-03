@@ -1,0 +1,23 @@
+第五批三个独立SECNet单路组件
+
+顺序：HPEC启发的双曲角度分类头 → PointNorm双向特征归一化 → PointMIL合取证据读出。
+不是上一批PointCRA/PHP/FDConv，也不重复已完成的IMP融合。本队列是单独的新队列，不自动追加或修改原四项串行任务。
+
+包内三个独立目录，各有README.md、problem_eval.txt、CPU测试、启动/恢复/评估入口。共用现有轻量train3596/test934、10240点H5，数据不在压缩包里。三项各自从零训练，彼此不叠加，不加SNN、双曲门控、Lorentz、CSA和G16。
+
+推荐先运行各包verify_cpu.py和benchmark_gpu.py，再统一冻结能稳定运行、保留10%显存余量的batch。默认batch8/累积4，有效32，100轮上限、15轮无提升早停、EMA.999；同batch下再比较结果。GPU冒烟未通过则不会训练。
+
+单卡串行启动（此命令会训练；所有路径替换为实际值）：
+cd /实际解压目录/secnet_fifth_serial_20261203
+PY=/实际环境/bin/python
+DATA=/实际轻量H5目录
+OUT=/实际结果根目录/fifth_three_s42
+GPU=0
+mkdir -p "$(dirname "$OUT")"
+nohup "$PY" -u run_serial.py --data "$DATA" --output "$OUT" --gpu "$GPU" --batch 8 > "$OUT.queue.log" 2>&1 &
+
+只指定获准的空闲单卡，不干扰在跑任务。每项检查数据与源码SHA、五步GPU冒烟后训练；完成best/last×raw/EMA四组评估才接下一项。不覆盖外部CUDA_VISIBLE_DEVICES，外部设置与GPU参数不一致时退出。指定卡忙或任何错误就停止并写queue_status.json，不自动换卡、跳过或kill进程。
+看进度：tail -n 40 "$OUT.queue.log"；cat "$OUT/queue_status.json"；各项详细训练日志在OUT根目录*.console.log。
+SSH断开后nohup继续，但实例关机/回收不能继续执行。恢复用完全相同的命令和OUT/GPU/batch：完整项跳过，有last的未完成项严格续训；已早停或满100轮只补评，不额外多训。发现.running.lock不自动删，先核实进程，人工处理；没有last但有输出目录时退出，换新OUT前先查原因。
+
+CPU控制流测试：python test_queue.py。不需要GPU。真实三任务自动接续仍需运行端验收，不能将模拟测试称为已跑完三项。各包验收报告区分CPU/GPU，原文与本次适配差异写明；无准确率结果。

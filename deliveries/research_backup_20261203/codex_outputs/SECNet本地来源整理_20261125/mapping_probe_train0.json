@@ -1,0 +1,127 @@
+{
+  "split": "train",
+  "row": 0,
+  "label": 5,
+  "mark": 1,
+  "unique_time_values": 30,
+  "h5_sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+  "category_hypotheses": {
+    "sorted": "airplanes",
+    "casefold": "barrel",
+    "zip_encounter": "barrel"
+  },
+  "tested_members": 847,
+  "best_candidates": [
+    {
+      "matched": 10240,
+      "ambiguous": 1971,
+      "max_multiplicity": 15,
+      "member": "Caltech101/airplanes/image_0217.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1941,
+      "ambiguous": 692,
+      "max_multiplicity": 6,
+      "member": "Caltech101/airplanes/image_0152.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1874,
+      "ambiguous": 684,
+      "max_multiplicity": 9,
+      "member": "Caltech101/airplanes/image_0344.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1676,
+      "ambiguous": 531,
+      "max_multiplicity": 15,
+      "member": "Caltech101/airplanes/image_0116.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1608,
+      "ambiguous": 552,
+      "max_multiplicity": 12,
+      "member": "Caltech101/airplanes/image_0122.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1607,
+      "ambiguous": 627,
+      "max_multiplicity": 6,
+      "member": "Caltech101/airplanes/image_0724.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1572,
+      "ambiguous": 586,
+      "max_multiplicity": 6,
+      "member": "Caltech101/airplanes/image_0015.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1554,
+      "ambiguous": 516,
+      "max_multiplicity": 9,
+      "member": "Caltech101/airplanes/image_0153.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1526,
+      "ambiguous": 515,
+      "max_multiplicity": 7,
+      "member": "Caltech101/airplanes/image_0767.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1501,
+      "ambiguous": 407,
+      "max_multiplicity": 5,
+      "member": "Caltech101/airplanes/image_0366.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1477,
+      "ambiguous": 426,
+      "max_multiplicity": 5,
+      "member": "Caltech101/airplanes/image_0723.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    },
+    {
+      "matched": 1466,
+      "ambiguous": 610,
+      "max_multiplicity": 9,
+      "member": "Caltech101/airplanes/image_0531.bin",
+      "quantum_us": 10000,
+      "begin_us": 0,
+      "end_us": 300000
+    }
+  ],
+  "complete_match_count": 1,
+  "total_points": 10240,
+  "raw_archive_sha256": "c70d387facd67f38f04a6f0afc4b1181416f2610cb924afa1f16fed99f7ebb9f"
+}

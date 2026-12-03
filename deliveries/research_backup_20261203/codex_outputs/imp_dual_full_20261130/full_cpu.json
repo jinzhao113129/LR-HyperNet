@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "input": [
+    1,
+    4,
+    10240
+  ],
+  "output": [
+    1,
+    101
+  ],
+  "seconds": 3.699391599999217,
+  "parameters": 13932553,
+  "data": "one light H5 sample; full-data H5 not locally validated",
+  "gpu": "NOT RUN"
+}

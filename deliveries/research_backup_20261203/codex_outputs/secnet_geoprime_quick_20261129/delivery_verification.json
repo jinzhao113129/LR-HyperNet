@@ -1,0 +1,39 @@
+{
+  "tests": {
+    "passed": true,
+    "tests_run": 36,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 10.36534930000198,
+    "gpu_smoke": "NOT RUN",
+    "training": "NOT RUN"
+  },
+  "python_files": 26,
+  "full_size_cpu": {
+    "job": "geoprime",
+    "passed": true,
+    "input_shape": [
+      1,
+      4,
+      10240
+    ],
+    "output_shape": [
+      1,
+      101
+    ],
+    "cpu_forward_seconds": 3.0583763000031468,
+    "parameters": 2273431,
+    "baseline_parameters": 1925849,
+    "diagnostics": {
+      "aggregation_list.2": {
+        "neighbor_entropy": 3.0971720218658447
+      }
+    },
+    "gpu_smoke": "NOT RUN",
+    "accuracy": "NOT EVALUATED",
+    "note": "One real 10240-point sample CPU eval forward, no full-size backward."
+  },
+  "data_check": "run.py check passed; SHA and3596/934 matched",
+  "gpu_smoke": "NOT RUN",
+  "training": "NOT RUN"
+}

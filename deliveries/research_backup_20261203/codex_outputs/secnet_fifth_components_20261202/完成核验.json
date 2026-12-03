@@ -1,0 +1,58 @@
+{
+  "requirements": {
+    "three_distinct_secnet_single_branch_packages": true,
+    "one_hyperbolic_exterior_angle_component": true,
+    "frozen_lightweight_protocol": true,
+    "cpu_formula_gradient_rng_state_tests": true,
+    "real_10240_cpu_forward_and_h5_sha": true,
+    "runnable_gpu_gate_train_resume_evaluate_entries": true,
+    "readme_sources_adaptation_and_handoff": true,
+    "independent_optional_serial_queue": true,
+    "archive_crc_and_all_file_hashes": true,
+    "original_four_item_archive_unchanged": true
+  },
+  "packages": {
+    "hypangle": {
+      "zip": "secnet_hypangle_quick_20261203.zip",
+      "sha256": "d3ca0362ccfbfc628d93efa13f2be7a42f5525e442eb05099c4123358363a810",
+      "bytes": 239692,
+      "parameters": 1932788,
+      "cpu_tests": 34,
+      "syntax": 30,
+      "full_10240_cpu": true
+    },
+    "dualnorm": {
+      "zip": "secnet_dualnorm_quick_20261203.zip",
+      "sha256": "ddc666a5c41611fc9331f6f93dc4dc3e8f812db6d33ab003e5be2d3430240ac1",
+      "bytes": 239687,
+      "parameters": 1926921,
+      "cpu_tests": 34,
+      "syntax": 30,
+      "full_10240_cpu": true
+    },
+    "pointmil": {
+      "zip": "secnet_pointmil_quick_20261203.zip",
+      "sha256": "696d6b6212c3c982d816a718ab06b838ed18a9c41b7095d16d73ac87eb3687b8",
+      "bytes": 239621,
+      "parameters": 1865462,
+      "cpu_tests": 34,
+      "syntax": 30,
+      "full_10240_cpu": true
+    }
+  },
+  "combined": {
+    "file": "D:\\UserData\\Desktop\\学习\\进组\\codex_outputs\\SECNet第五批三个新组件_含双曲角度_20261203.zip",
+    "sha256": "c8beafe9c3a9af4eb13cad5b27e2bea9f43ed16801b6ba5b41148bbc0de1e11f",
+    "bytes": 740883
+  },
+  "gpu_tested": false,
+  "training_started": false,
+  "queue_tests": {
+    "cpu_control_flow_tests": 6,
+    "passed": true,
+    "real_gpu_sequence_tested": false,
+    "training_started": false
+  },
+  "unique_component_cpu_tests": 14,
+  "inherited_cpu_tests": 20
+}

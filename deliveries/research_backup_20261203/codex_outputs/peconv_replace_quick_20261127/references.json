@@ -1,0 +1,19 @@
+{
+  "imp": {
+    "repository": "https://github.com/AmazingLab/amazing-cls",
+    "commit": "f86252526d8b59608dd510df9b45bc238f038511",
+    "author_entry": "https://github.com/StephenTaylor1998/IMP-SNN",
+    "files": [
+      "amzcls/neurons/node.py",
+      "amzcls/models/backbone/vgg/vgg.py",
+      "configs/_base_/models/vgg11_dvs.py",
+      "configs/ncaltech101/state_vgg11_tet_ncaltech101.py"
+    ],
+    "adaptation": "自行编写纯Torch适配；保留IMP与逐时刻平滑监督机制，非原论文成绩复现"
+  },
+  "muon": {
+    "repository": "https://github.com/KellerJordan/Muon",
+    "commit": "f98f1cacc0263b04290753e32be8d498c1efc806",
+    "adaptation": "自行编写单卡适配；Conv1d展平，跳过None梯度，AdamW辅助组沿用项目配方"
+  }
+}

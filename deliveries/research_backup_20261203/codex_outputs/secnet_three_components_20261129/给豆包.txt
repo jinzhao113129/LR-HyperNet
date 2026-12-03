@@ -1,0 +1,5 @@
+【背景】用户要求再准备三个新组件，并明确只做SECNet单路，不向SNN分支加。
+【已完成】独立包位于D:\UserData\Desktop\学习\进组\codex_outputs\secnet_diffpool_quick_20261129、secnet_derf_quick_20261129、secnet_asb_quick_20261129。统一说明在同级secnet_three_components_20261129/研究说明.txt。
+【请审查】DIFF局部均值Query/原特征V/RMS是适配，不是完整Transformer；Derf只替换最后local路径3个BN，不能把原LN消融当BN证据；ASB零初始化额外谱权重、阈值.5、STE代理梯度及中心索引轴的语义已明示。重点核对位置、源公式与适配边界。
+【测试】每包38项CPU测试通过（同一套18新＋20继承，不是114独立测试），数据SHA和源码检查通过，正式10240点单条真实H5 CPU前向有限；小输入真实单路各5步反传及恢复通过。GPU/完整尺寸反传/准确率未验证。
+【不要做】不要改正在跑的SDNA/Lorentz，不运行已停止SDNA草稿，不把三组件合并，不重跑旧基础组，不写已提点或GPU通过，不提交Git，不直接同步飞书；需要更新时由用户先审稿。

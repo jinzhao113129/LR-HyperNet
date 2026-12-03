@@ -1,0 +1,13 @@
+{
+  "paper": "https://arxiv.org/abs/2407.01290",
+  "formulas": "HTC same curvature; HRC; focused linear kernel; Lorentz midpoint residual adapted",
+  "not_reproduction": true,
+  "history": [
+    "secnet-hyperbolic/docs/P0组件设计规格_20261013.md P0-3: design only located",
+    "old hyperbolic_attention: distance softmax, Euclidean residual",
+    "old hyperbolic_fusion: local-neighbor parallel branch",
+    "old CSA: structural query then Euclidean attention"
+  ],
+  "original_run_sha256": "9b28735b52d7fdd5c20abe886408650483aab206ab8016d784c54efb11bcf53f",
+  "original_FECNet_sha256": "4cc18ec8ccdb3c4252125a8e4a2f5053032e65d99f40cd0d368821a894b4f184"
+}

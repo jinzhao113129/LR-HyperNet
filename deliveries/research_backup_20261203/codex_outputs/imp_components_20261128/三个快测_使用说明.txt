@@ -1,0 +1,22 @@
+这次准备了三个独立实验，全部以当前SECNet＋IMP双分支为基础：
+
+1. imp_tdm_quick_20261128.zip：卷积前加时间差分调制。
+2. imp_fractional_quick_20261128.zip：把IMP神经元的充电改为分数阶历史递推。
+3. imp_dsmpa_quick_20261128.zip：在同宽脉冲层之间加膜电位—脉冲双流注意力。
+
+三个分别从零训练，不叠加，不加载旧模型。数据仍用之前的3596/934轻量H5，不在压缩包里重复放数据。
+配置沿用100轮、patience15、增强3、有效batch32、EMA0.999、seed42。默认batch8/累积4；必须先核对原IMP实际micro-batch，原IMP若为batch4，这三组也用batch4/累积8，不能混算提升。
+
+每个zip解压后都有README.md、start.sh、CPU测试日志和源码校验清单。按照README传入数据、虚拟环境、输出目录和获准GPU编号。不要照抄以前服务器的固定路径。
+先做真实10240点五步GPU冒烟；通过后脚本才开始训练，结束自动评估best/last raw/EMA并保存逐样本预测。卡忙或验收失败就退出，不kill、不自动转卡或降batch。
+
+有三张获准空闲卡时可各跑一组；只有一张时按TDM→fractional→DS-MPA逐个跑。不要停止当前任务为这些包腾卡。这里没有启动任何训练或自动占用GPU。
+
+本地每包30项CPU测试通过，其中10项新组件测试、20项原入口回归；每包24个Python文件语法通过、ZIP CRC及源码清单通过，14个共享基线Python文件内容未改。GPU速度、显存、训练结果待验收。
+f-LIF包是保留IMP初始膜电位和软重置的显式Caputo-L1充电适配，不是官方整网复现；alpha固定0.5，不调测试集。
+
+给训练执行者的话术：
+这三个是新的轻量快测，都在原IMP双分支上只改一项，数据继续用之前那份。解压后看各自README，填实际路径和空闲卡号。先冒烟，通过才训练；默认batch8，先与原IMP的batch核对。三个独立跑，不叠加，不动现在的任务。结束把evaluation.json、四份预测、日志和best/last权重保留下来。
+
+给豆包的话术：
+三个包和验收记录在D:\UserData\Desktop\学习\进组\codex_outputs\imp_components_20261128\，对应zip在codex_outputs根目录。每包30项CPU测试、24文件语法、共享基线源码与ZIP清单核对已通过。请审查components.py、README和source_manifest.json，重点看L1适配边界、DS-MPA膜电位来自重置前、延迟脉冲按样本隔离、三包各只改一个因素。真实GPU验收未做，不写成已提点。暂不更新飞书，不改旧包、不提交git。

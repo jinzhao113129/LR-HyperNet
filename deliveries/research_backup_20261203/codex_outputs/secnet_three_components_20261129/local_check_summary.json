@@ -1,0 +1,17 @@
+[
+  {
+    "variant": "diffpool",
+    "syntax_files": 26,
+    "check_passed": true
+  },
+  {
+    "variant": "derf",
+    "syntax_files": 26,
+    "check_passed": true
+  },
+  {
+    "variant": "asb",
+    "syntax_files": 26,
+    "check_passed": true
+  }
+]

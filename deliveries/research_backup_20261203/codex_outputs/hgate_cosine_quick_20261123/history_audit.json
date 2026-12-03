@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "file": "fork_ai2/scripts/local_edit/FECNet.py",
+      "revision": "702a1b9",
+      "symbols": {
+        "HyperbolicGate": true
+      }
+    },
+    {
+      "file": "fork_ai2/scripts/local_edit/FECNet.py",
+      "revision": "57482c6",
+      "symbols": {
+        "HyperbolicGate": true
+      }
+    },
+    {
+      "file": "fork_ai2/scripts/local_edit/FECNet.py",
+      "revision": "cba02c6",
+      "symbols": {
+        "HyperbolicGate": true
+      }
+    },
+    {
+      "file": "fork_ai2/scripts/local_edit/FECNet.py",
+      "revision": "589ab23",
+      "symbols": {
+        "HyperbolicGate": true
+      }
+    },
+    {
+      "file": "fork_ai2/scripts/local_edit/FECNet.py",
+      "revision": "HEAD",
+      "symbols": {
+        "HyperbolicGate": true
+      }
+    },
+    {
+      "file": "fork_ai2/scripts/local_edit/local_remote_grouper.py",
+      "revision": "702a1b9",
+      "symbols": {
+        "lorentz_exp_origin": true,
+        "lorentz_distance": true
+      }
+    },
+    {
+      "file": "fork_ai2/scripts/local_edit/local_remote_grouper.py",
+      "revision": "57482c6",
+      "symbols": {
+        "lorentz_exp_origin": true,
+        "lorentz_distance": true
+      }
+    },
+    {
+      "file": "fork_ai2/scripts/local_edit/local_remote_grouper.py",
+      "revision": "cba02c6",
+      "symbols": {
+        "lorentz_exp_origin": true,
+        "lorentz_distance": true
+      }
+    },
+    {
+      "file": "fork_ai2/scripts/local_edit/local_remote_grouper.py",
+      "revision": "589ab23",
+      "symbols": {
+        "lorentz_exp_origin": true,
+        "lorentz_distance": true
+      }
+    },
+    {
+      "file": "fork_ai2/scripts/local_edit/local_remote_grouper.py",
+      "revision": "HEAD",
+      "symbols": {
+        "lorentz_exp_origin": true,
+        "lorentz_distance": true
+      }
+    }
+  ],
+  "all_gate_and_lorentz_symbols_match": true,
+  "historical_accuracy": 66.06,
+  "accuracy_status": "historical report only; original run checkpoint/Namespace not recovered",
+  "old_launcher_default_hgate_microbatch": 16,
+  "old_launcher_default_hgate_grad_accum": 2,
+  "new_paired_microbatch": 4,
+  "new_paired_grad_accum": 8,
+  "remote_check": "existing SSH session reset; no remote edits or deployment",
+  "no_training_launched": true
+}

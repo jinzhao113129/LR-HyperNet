@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 5.896741399999883,
+  "total_parameters": 2137241,
+  "stem_parameters": 211840,
+  "gpu": "NOT RUN",
+  "training": "NOT RUN",
+  "accuracy": "UNKNOWN",
+  "full_10240_cpu": "stem forward only; full network tested on small input",
+  "test_source_sha256": "d3015684b7f33e5822c1d7c361cf3361870413dd294db7b942a4c79b28cf3dd2"
+}

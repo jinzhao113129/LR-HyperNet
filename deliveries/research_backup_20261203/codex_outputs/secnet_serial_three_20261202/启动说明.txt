@@ -1,0 +1,29 @@
+四项快测单卡串行自动接续
+
+顺序：PointCRA单路 → PHP单路 → FDConv单路 → IMP＋双曲门控＋Lorentz＋PointGP四组件融合。
+最后一项是之前准备的PointGP融合包，不是PointGP单组件，也不重复已经完成69.59%的三组件融合。
+
+仅运行指定的一张空闲GPU，不占用三卡全量训练；四项不并行。原冻结代码和配置不改，各自从零训练，独立输出目录。数据不在包里，复用现有轻量train3596/test934、10240点H5。
+默认batch8、累积4，有效batch32，100轮上限、15轮无提升早停，完成best/last×raw/EMA评估后立即启动下一项。每项先核源码和数据SHA，再五步GPU冒烟，须保留10%显存余量；不通过则停止队列。默认不额外扫batch以避免四项批量口径变动。可预先单独测速，再统一通过--batch指定4/8/16；中途不能改变。
+
+Linux启动（把四个路径和GPU改为实际值，OUT用全新目录）：
+cd /实际解压目录/secnet_serial_three_20261202
+PY=/实际环境/bin/python
+DATA=/实际轻量H5目录
+OUT=/实际结果根目录/serial_four_s42
+GPU=0
+mkdir -p "$(dirname "$OUT")"
+nohup "$PY" -u run_serial.py --data "$DATA" --output "$OUT" --gpu "$GPU" --batch 8 > "$OUT.queue.log" 2>&1 &
+
+查看：
+tail -n 30 "$OUT.queue.log"
+cat "$OUT/queue_status.json"
+每个实验训练日志在OUT根目录的对应*.console.log，checkpoint和四份预测在对应实验子目录。
+
+断开SSH后nohup继续运行，不需要定时人工启动下一项；机器关机/实例回收不能继续运行。
+发生错误立即停止，不跳过失败，不杀任何其他进程。指定GPU忙则原入口拒绝运行。
+重启队列：使用完全相同的启动命令、OUT、GPU及batch。已完成四组评估的项跳过；未完成且有last则从本项last恢复；已早停或满100轮只补评、不额外训练。
+进程锁使用Linux flock，重复启动同队列会失败。若训练被强杀遗留.running.lock，须先核对无进程，再手动处理锁；脚本不擅自删除锁。无last但输出目录已存在时停下，人工检查后使用新OUT。
+不要用已完成三组件融合的旧checkpoint初始化四组件实验。
+
+本地验证：6项队列CPU控制流测试通过，包括四项顺序、失败停止、完成跳过、未完成续训、早停补评和锁拒绝；四个冻结包SHA核验。无GPU实测、无新训练启动，自动接续逻辑通过模拟子进程验证，不声称真实四项已跑完。

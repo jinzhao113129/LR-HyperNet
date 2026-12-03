@@ -1,0 +1,32 @@
+{
+  "cpu_tests": {
+    "passed": true,
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "full_size_gpu": "NOT RUN",
+    "multi_gpu": "NOT RUN",
+    "training": "NOT RUN"
+  },
+  "real_size_cpu": {
+    "passed": true,
+    "input": [
+      1,
+      4,
+      10240
+    ],
+    "output": [
+      1,
+      101
+    ],
+    "seconds": 3.699391599999217,
+    "parameters": 13932553,
+    "data": "one light H5 sample; full-data H5 not locally validated",
+    "gpu": "NOT RUN"
+  },
+  "python_files": 27,
+  "full_data_verified": false,
+  "gpu": "NOT RUN",
+  "ddp": "NOT RUN",
+  "offline_install": "NOT RUN"
+}

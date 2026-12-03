@@ -1,0 +1,19 @@
+{
+  "variant": "fractional",
+  "baseline_parameters": 13932553,
+  "parameters": 13932553,
+  "parameter_delta": 0,
+  "delta_percent": 0.0,
+  "new_parameters": {},
+  "alpha": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "gpu_smoke": "pending"
+}

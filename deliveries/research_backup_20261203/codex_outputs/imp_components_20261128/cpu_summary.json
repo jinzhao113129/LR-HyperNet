@@ -1,0 +1,65 @@
+[
+  {
+    "variant": "tdm",
+    "passed": true,
+    "exit_code": 0,
+    "tests_run": 30,
+    "elapsed_seconds": 11.198380199999974,
+    "python": "D:\\Pyhton\\python.exe",
+    "command": [
+      "D:\\Pyhton\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "gpu_smoke": "pending",
+    "accuracy": "pending"
+  },
+  {
+    "variant": "fractional",
+    "passed": true,
+    "exit_code": 0,
+    "tests_run": 30,
+    "elapsed_seconds": 11.171647399999983,
+    "python": "D:\\Pyhton\\python.exe",
+    "command": [
+      "D:\\Pyhton\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "gpu_smoke": "pending",
+    "accuracy": "pending"
+  },
+  {
+    "variant": "dsmpa",
+    "passed": true,
+    "exit_code": 0,
+    "tests_run": 30,
+    "elapsed_seconds": 11.250348399999893,
+    "python": "D:\\Pyhton\\python.exe",
+    "command": [
+      "D:\\Pyhton\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "gpu_smoke": "pending",
+    "accuracy": "pending"
+  }
+]

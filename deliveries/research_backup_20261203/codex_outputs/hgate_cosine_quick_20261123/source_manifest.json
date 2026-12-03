@@ -1,0 +1,54 @@
+{
+  "models/FECNet.py": {
+    "sha256": "8f4f44333fd39d275b58a5101f76b34b333cb3b7ad1f67458e8910dff76f1aa3",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\FECNet.py"
+  },
+  "models/modules.py": {
+    "sha256": "335d54d5938e538321d74a32f6cbd542097978ee04f0c4cadea9f9415245cb4f",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\modules.py"
+  },
+  "models/local_remote_grouper.py": {
+    "sha256": "ae8442364c6a9ae4c5885e287befdc919c1f52e0090b566afdae9e5afd7b891a",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\local_remote_grouper.py"
+  },
+  "models/local_remote_grouper_v2.py": {
+    "sha256": "f2316d806dd7d951cedc78176e02cec970727fd0d49537efc623718c240cef9c",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\local_remote_grouper_v2.py"
+  },
+  "tools/train_frequency_ncaltech.py": {
+    "sha256": "1417ef3eb815086501a7df95617dec2423d8f28896dc4843e14ede51da8fdbf3",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\train_frequency_ncaltech.py"
+  },
+  "tools/extract_preds.py": {
+    "sha256": "25067cb922d8753d490020c3d96ecc41333208222c201adae44f42d74d3fa472",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\extract_preds.py"
+  },
+  "provider_data.py": {
+    "sha256": "989ac8739339fa9d82d55f29f10b0ec3f6a289cea74382c70e51f3cc43154b3c",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\code\\provider_data.py"
+  },
+  "augment_data.py": {
+    "sha256": "a1bc8f6dbf92765dc8d36623352779a820a5efdddb56f98a2714fcb2ea1f8b23",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\code\\augment_data.py"
+  },
+  "models/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "new package marker"
+  },
+  "stage2/stage2_modules.py": {
+    "sha256": "377d8066ee31cbe55511657d8dbfe31262d42de3885489258e416434060846d1",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\stage2_modules.py"
+  },
+  "stage2/stage2_extract_features.py": {
+    "sha256": "58c213e74d71896949508a7b573214c38a33e61e9df64dcb0ae0dd3f890847ff",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\stage2_extract_features.py"
+  },
+  "stage2/stage2_train.py": {
+    "sha256": "f5867c40e33c195a21fbc4be2dd8c96b1835f4ac0c2e58899d24b0d2a78fb167",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\stage2_train.py"
+  },
+  "stage2/stage2_eval.py": {
+    "sha256": "0a364037ec78f0b653efd3e8da2dc97d70fe096eb806ae879dcfd57574526707",
+    "source": "D:\\UserData\\Desktop\\学习\\进组\\secnet-hyperbolic\\fork_ai2\\scripts\\local_edit\\stage2_eval.py"
+  }
+}

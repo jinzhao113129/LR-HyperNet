@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "input": [
+    1,
+    4,
+    10240
+  ],
+  "output": [
+    1,
+    101
+  ],
+  "parameters": 14154654,
+  "gpu": "NOT RUN",
+  "training": "NOT RUN"
+}

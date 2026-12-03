@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-27",
+  "experiments": [
+    {
+      "name": "peconv_replace_quick_20261127",
+      "cpu_passed": 22,
+      "zip_sha256": "b70315ca31e1647ac845e53af878bef203e0a0a5e590d5a306044435b9bc3908",
+      "source_and_zip_equal": true,
+      "gpu_smoke": "未运行",
+      "accuracy_gain": "未验证"
+    },
+    {
+      "name": "aux_supervision_quick_20261127",
+      "cpu_passed": 23,
+      "zip_sha256": "90f91390d11cfc166844d303e54f47e4c6f003aa1accf7e4a506ba906c7564d6",
+      "source_and_zip_equal": true,
+      "gpu_smoke": "未运行",
+      "accuracy_gain": "未验证"
+    },
+    {
+      "name": "imp_guidance_quick_20261127",
+      "cpu_passed": 25,
+      "zip_sha256": "3eed744b51296d143f7012c61bdba450b4984c2b6e6fa7e3e7b4d2026e0c40a7",
+      "source_and_zip_equal": true,
+      "gpu_smoke": "未运行",
+      "accuracy_gain": "未验证"
+    }
+  ],
+  "cpu_total": 70,
+  "status": "代码准备通过；GPU稳定性及提点有效性尚未验收"
+}

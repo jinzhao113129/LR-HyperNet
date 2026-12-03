@@ -1,0 +1,5 @@
+【背景】在差分聚合/Derf/ASB之外，另外准备了三个SECNet单路快测，未启动训练。
+【我做完了】ECE、ACPE、AttenFeed代码、独立启动/测速/恢复/评估、README、来源和CPU报告已封装。根目录 D:\UserData\Desktop\学习\进组\codex_outputs；三个子包为secnet_ece_quick_20261129、secnet_acpe_quick_20261129、secnet_attenfeed_quick_20261129。汇总说明在secnet_additional_components_20261129/交付说明.txt。
+【请审查】重点看PointEvent编码适配：ECE的Morton顺序与极性语义，ACPE同格均值/原点回映；AttenFeed的V投影后GELU与末阶段替换位置。两篇均为预印本，不写成三篇或原架构完整复现。
+【测试情况】每包39项CPU测试通过；源码SHA、轻量H5 SHA、真实10240点CPU前向通过。新参数有小输入反传，恢复一致性和关闭路径已验证。
+【已知问题】GPU完整尺寸反传、显存、吞吐和准确率尚未验证。包不含H5/环境/权重，README路径必须替换。暂不更新飞书，待用户审核。不要改在跑实验、历史结果或提交Git。

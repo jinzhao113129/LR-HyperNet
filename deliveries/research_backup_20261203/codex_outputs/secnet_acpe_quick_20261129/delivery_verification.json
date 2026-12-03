@@ -1,0 +1,41 @@
+{
+  "cpu": {
+    "passed": true,
+    "tests_run": 39,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 6.9331757000036305,
+    "gpu_smoke": "NOT RUN",
+    "training": "NOT RUN"
+  },
+  "full_size_cpu": {
+    "job": "acpe",
+    "passed": true,
+    "input_shape": [
+      1,
+      4,
+      10240
+    ],
+    "output_shape": [
+      1,
+      101
+    ],
+    "cpu_forward_seconds": 2.3084181000012904,
+    "parameters": 2000025,
+    "baseline_parameters": 1925849,
+    "diagnostics": {
+      "embed_dim.encoder": {
+        "occupied_cell_ratio": 0.40703123807907104,
+        "spatial_gate": 0.50322425365448
+      }
+    },
+    "gpu_smoke": "NOT RUN",
+    "accuracy": "NOT EVALUATED",
+    "note": "One real 10240-point sample CPU eval forward, no full-size backward."
+  },
+  "python_files": 25,
+  "source_files": 29,
+  "data_check": "run.py check exited 0; frozen H5 SHA matched",
+  "gpu": "NOT RUN",
+  "training": "NOT RUN"
+}

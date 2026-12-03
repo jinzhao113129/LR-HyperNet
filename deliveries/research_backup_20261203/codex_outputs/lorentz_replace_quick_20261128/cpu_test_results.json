@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "tests_run": 32,
+  "new_lorentz_tests": 12,
+  "inherited_regression_tests": 20,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 2.959735999998884,
+  "gpu_smoke": "NOT RUN",
+  "training": "NOT RUN"
+}

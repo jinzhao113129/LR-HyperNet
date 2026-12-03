@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "derf.py": {
+      "repository": "zlab-princeton/Derf",
+      "commit": "2d068e910da7cd1938b3371f7132c42c6ea24e3d",
+      "source": "ViT/dynamic_erf.py",
+      "sha256": "371e6fea368ddc06638eec033aa0f5281ee9d03e64c15aa6a7e193bbd9efd968"
+    },
+    "diffattn.py": {
+      "repository": "microsoft/unilm",
+      "commit": "31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd",
+      "source": "Diff-Transformer/multihead_diffattn.py",
+      "sha256": "a49056a3227df0730d61c3ee547198a887539ca99e7aacb59585a3ca5ecece5d"
+    },
+    "tslanet.py": {
+      "repository": "emadeldeen24/TSLANet",
+      "commit": "ca0e88416d3ae49fd50e399c44ae94868378a94d",
+      "source": "Classification/TSLANet_classification.py",
+      "sha256": "c503d4e841611136eaaa51cd39b49a2f4ada2feff28a023033e4c311a269f954"
+    }
+  },
+  "adaptation": "差分邻域聚合替换",
+  "external_pretraining": false,
+  "baseline_bundle": "sdna_hgate_dual_quick_20261128",
+  "gpu": "NOT RUN",
+  "training": "NOT RUN"
+}

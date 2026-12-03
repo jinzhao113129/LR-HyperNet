@@ -1,0 +1,18 @@
+第四批单路SECNet新组件：问题与冻结方案，2026-12-01
+任务：在既有模块之外再准备三项独立单路快测，不向SNN分支追加，不改在跑融合或三卡全量。查重未发现PointCRA/PHP/FDConv既有同题实现或结果，不重开G16搜索，不自动训练，不提交Git或直接改飞书。
+问题：用通道变化趋势指导邻域聚合、用排序谐波替换极值读出、用样本条件权重频段调制替换静态点卷积，是否分别改善现有轻量分类。先验证实现与适配，再判断涨分，不承诺收益。
+协议：3596/934固定轻量H5、10240点、原增强3、seed42、AdamW lr.001/wd.0001、Cosine100、100轮上限、15轮raw无提升早停、EMA.999、FP32、有效batch32。默认8/累积4，运行端4/8/16五步实测留10%显存后冻结。原两段傅里叶、分组FPS/KNN和原标签平滑不改。每包新OUT，从零训练，best/last×raw/EMA固定推理种子保存934条预测。
+验收：独立标量/复数/循环参考、边界与梯度、关闭路径逐位一致、无状态携带、严格续训、数据/源码SHA、真实10240点CPU前向。GPU与显存/速度/准确率在运行端验收，不能把CPU通过写成GPU通过。复用已有脚本的安全选卡、禁止覆盖、原子保存、严格smoke身份和恢复。单种子仅筛选，不能用历史不同口径分数宣称组件净增益。
+
+一、PointCRA趋势校准聚合：Channel-Level Relation to Attentive Aggregation with Neighborhood-Homogeneity Constraint for Point Cloud Analysis，arXiv2605.02357v1，2026预印本。https://arxiv.org/abs/2605.02357 ，代码https://github.com/AGENT9717/PointCRA 。原文表V的Pc消融是S3DIS分割，不能外推事件分类增益。层间变化趋势不是事件时序；不把二维事件当三维表面。
+仅替换最后阶段邻域scalar attention。保留同一组事件及索引，显式捕获组内FFT前、FFT后、GELU后三个同形表示；4相邻通道均值为一组，记录同组通道的响应变化。按作者CUDA核[1,scale*delta]的夹角转成[0,1]相似度，scale固定8（本任务固定适配），按原Python校准链Pn/pg和可学习a/b/c加权取mean。不是论文简述的直接高维cos；代码与论文不同之处明确以冻结代码为参考。原实现的历史及相似度不反传，本包同样detach，只通过当前value和a/b/c学习，不引入CUDA扩展或自写隐式替代梯度。
+原PointCRA取同点跨堆叠模块的历史，本任务取同组三个算子状态，是明确迁移，不称原模型复现。真实中心slot由原idx==fps_idx识别；若特征并列导致中心不在邻域，退化为原组均值并记录比例，不随意拿第一个点当中心。所有center元信息每次显式传递，不跨batch缓存历史。原点卷积/BN残差块不额外复制，后接原SECNet处理。风险是FFT算子间变化并不等同原网络块变化，校准抑制也可能无效。
+
+二、PHP极谐波读出：Permutation-Invariant Polar Harmonic Pooling for Point-based Neural Networks，BMVC2025。https://bmvc2025.bmva.org/proceedings/381/ ，https://bmva-archive.org.uk/bmvc/2025/assets/papers/Paper_381/paper.pdf 。本轮未发现可确认的官方实现，按式1-8独立写，保留原文链接。原论文PointNet++ ModelNet40是90.6→90.9，不能预期大幅涨分。
+末端每个特征通道沿点维排序，再对N×C特征矩阵做PCET；p,q取0..15，得到256复系数。原文“order16”与0..P/256维描述存在索引口径歧义，本包明确16个mode。保留实部+虚部为512维，替换原max+mean1080维，并仅调整分类头首个Linear到512输入，其余分类器保持。原文实数化方法未明确，本包实虚拼接及保留原剩余分类头是适配，不冒充原256维头。极坐标是排序特征矩阵的索引坐标，不是事件物理极角；不重新排序骨干输入，不声称整个SECNet因此变成置换不变。
+公式A_pq=4/(pi*N*C)*sum sortedX*exp(-i*(2pi*p*r^2+q*theta))；xi=(2i-N+1)/sqrt(N^2+C^2)，yj同理，theta=atan2(yj,xi)。频段分块计算，不把大基矩阵存入checkpoint；无模式选择或测试集调参。保留所有256模式，不以降低模式数来通过验收。风险是全局通道压缩和固定谐波基不适合此任务，额外排序与变换有开销。
+
+三、FDConv频域动态点卷积：Frequency Dynamic Convolution for Dense Image Prediction，CVPR2025。https://github.com/Linwei-Chen/FDConv ，https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_Frequency_Dynamic_Convolution_for_Dense_Image_Prediction_CVPR_2025_paper.pdf 。沿用冻结作者纯Torch类，去除MMCV注册及不必要框架导入，非下载外部预训练。只替换最后局部MLP第一层540→270的1x1卷积，输入[B,C,S]扩为[B,C,S,1]，输出再压回。无需空间栅格，不调整事件邻域，不追加时序卷积。
+保留作者KSM_Global/KSM_Local与权重矩阵DFT调制。kernel_size1不启用输入图像的FBM；不是完整3x3 FDConv检测网络。通道核频点270*(540//2+1)=73170不能均分4，本包固定kernel_num2，避免静默截断或丢频；param_ratio=1,param_reduction=1，所有频点保留。原静态卷积初始W/b复制后转换为可学习DFT权重；温度1、sigmoid门控、att_multi2。保持原BN/GELU、第二层卷积与残差。FFT沿权重通道矩阵，不与SECNet沿中心/通道激活的FFT混为一谈。作者DFT_map固定float32，本包FP32，不能声称支持AMP/FP64。风险：动态权重与额外参数可能过拟合，需实测成本与泛化。
+
+结果记录：分别报告参数量、GPU耗时/显存、raw/EMA；不额外启动用户取消的基础对照，不用IMP双路当单组件匹配基线。每项原文/改造边界和原始结果分列。交付README、来源清单、CPU报告、独立ZIP、总包及给豆包/运行端话术。先准备，不自动接续占卡。

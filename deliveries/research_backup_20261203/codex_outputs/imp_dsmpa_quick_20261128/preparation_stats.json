@@ -1,0 +1,23 @@
+{
+  "variant": "dsmpa",
+  "baseline_parameters": 13932553,
+  "parameters": 15703305,
+  "parameter_delta": 1770752,
+  "delta_percent": 12.709458201953371,
+  "new_parameters": {
+    "snn.attentions.5.gamma": 256,
+    "snn.attentions.5.W_Q.weight": 65536,
+    "snn.attentions.5.W_K.weight": 65536,
+    "snn.attentions.5.W_V.weight": 65536,
+    "snn.attentions.8.gamma": 512,
+    "snn.attentions.8.W_Q.weight": 262144,
+    "snn.attentions.8.W_K.weight": 262144,
+    "snn.attentions.8.W_V.weight": 262144,
+    "snn.attentions.10.gamma": 512,
+    "snn.attentions.10.W_Q.weight": 262144,
+    "snn.attentions.10.W_K.weight": 262144,
+    "snn.attentions.10.W_V.weight": 262144
+  },
+  "alpha": [],
+  "gpu_smoke": "pending"
+}

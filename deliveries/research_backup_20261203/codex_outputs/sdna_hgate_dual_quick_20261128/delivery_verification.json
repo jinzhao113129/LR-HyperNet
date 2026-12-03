@@ -1,0 +1,13 @@
+{
+  "archive": "codex_outputs\\sdna_hgate_dual_quick_20261128.zip",
+  "bytes": 204122,
+  "entries": 42,
+  "sha256": "9adecc671ff9dec557b05fc58e631fa7dd86b56011532b7b44a20d09fdd3b18f",
+  "crc_ok": true,
+  "sources_verified": 37,
+  "syntax_files": 29,
+  "cpu_tests": 32,
+  "gpu_smoke": "NOT RUN",
+  "training": "NOT RUN",
+  "old_bundle_files_byte_identical": 12
+}

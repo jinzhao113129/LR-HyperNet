@@ -1,0 +1,93 @@
+{
+  "scope": "saved sample0 centers only; not a five-record replication",
+  "scales": [
+    {
+      "scale": 0.5,
+      "eigenvalues": [
+        -1.411007046354448e-16,
+        0.025039483549755517,
+        0.03545663420608115,
+        0.04740104177753713
+      ],
+      "abs_spearman_actual_time": 0.9125678973266029,
+      "float64_dtype": "float64",
+      "float32_dtype": "float32",
+      "float32_vs_float64": {
+        "differing_positions": 32,
+        "mean_rank_displacement": 0.00012995352250489236,
+        "kendall_discordance": 0.00012995352250489236
+      },
+      "jitter": {
+        "differing_positions": 204,
+        "mean_rank_displacement": 0.0012460249510763209,
+        "kendall_discordance": 0.0013836227984344422
+      },
+      "scale_vs_1": {
+        "differing_positions": 507,
+        "mean_rank_displacement": 0.09091395547945205,
+        "kendall_discordance": 0.12282136741682975
+      }
+    },
+    {
+      "scale": 1.0,
+      "eigenvalues": [
+        -1.5526313929576053e-16,
+        0.009108279224596347,
+        0.02222986171849297,
+        0.04291006796325096
+      ],
+      "abs_spearman_actual_time": 0.9103543668869872,
+      "float64_dtype": "float64",
+      "float32_dtype": "float32",
+      "float32_vs_float64": {
+        "differing_positions": 36,
+        "mean_rank_displacement": 0.00017581947162426614,
+        "kendall_discordance": 0.00019875244618395302
+      },
+      "jitter": {
+        "differing_positions": 84,
+        "mean_rank_displacement": 0.0004510151663405088,
+        "kendall_discordance": 0.0004968811154598826
+      },
+      "scale_vs_1": {
+        "differing_positions": 0,
+        "mean_rank_displacement": 0.0,
+        "kendall_discordance": 0.0
+      }
+    },
+    {
+      "scale": 2.0,
+      "eigenvalues": [
+        5.347782424754686e-17,
+        0.0057092390358679575,
+        0.01459778677348252,
+        0.06070149915530862
+      ],
+      "abs_spearman_actual_time": 0.9480165183630165,
+      "float64_dtype": "float64",
+      "float32_dtype": "float32",
+      "float32_vs_float64": {
+        "differing_positions": 22,
+        "mean_rank_displacement": 9.937622309197651e-05,
+        "kendall_discordance": 0.00010702054794520547
+      },
+      "jitter": {
+        "differing_positions": 61,
+        "mean_rank_displacement": 0.0002828400195694716,
+        "kendall_discordance": 0.00029048434442270057
+      },
+      "scale_vs_1": {
+        "differing_positions": 494,
+        "mean_rank_displacement": 0.04511680528375734,
+        "kendall_discordance": 0.06269110812133072
+      }
+    }
+  ],
+  "wrong_eigh_min_eigenvalues": [
+    -0.013420002235916995,
+    -0.00213750779564956,
+    0.013883415659766946
+  ],
+  "conjugated_fft_linearity_error": 2.6645352591003757e-15,
+  "note": "No trained model logits or accuracy evaluated. Sign-aligned metrics treat reversal as equivalent for order stability only."
+}

@@ -1,0 +1,7 @@
+{
+  "loss": 6.982974052429199,
+  "finite_gradient": true,
+  "all_unique_classes_supported": true,
+  "views": 2,
+  "extra_encoder_cost_not_yet_measured": true
+}

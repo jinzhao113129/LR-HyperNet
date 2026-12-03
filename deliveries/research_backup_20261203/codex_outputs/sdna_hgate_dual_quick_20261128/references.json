@@ -1,0 +1,33 @@
+{
+  "sdna_paper": "https://www.mdpi.com/1099-4300/28/10/1130",
+  "supplement": "https://www.mdpi.com/article/10.3390/e28101130/s1",
+  "local_supplement_sha256": "e47b76c7117870d912dfedf70f5aaae16e46ea5b1f81496c6f3d1d222a5ddca3",
+  "original_source_sha256": {
+    "ilif.py": "eb4bbdb673ae8f274516a37caeb4a0e4328b62fa2e444b909ee1d2439c27c03d",
+    "model_sdna.py": "dc9d520a682d0a6346db71b9620980a396acd2003d661940886ffc14c4c7364a",
+    "README.md": "ec2974ff42f38e3e43bd07e5bb7be7ba4966c9f7a1a003a66b88fff2a05e9ad1",
+    "train.py": "fbcc126841536a41774729a6d412dc3916305c2a5aa9e634149a222bd0195de3"
+  },
+  "adaptation": [
+    "model_sdna: only dependency imports changed, all class/function AST unchanged",
+    "ilif: byte identical",
+    "classifier removed; forward_features used; no external weights",
+    "original temporal fusion/framing and loss retained; SECNet hgate enabled",
+    "depths4 gives1+2 blocks per official code; paper table1 discrepancy recorded",
+    "tau1.5 per paper table6; source default2.0 explicitly overridden"
+  ],
+  "upstream_bundle_sha256": {
+    "bundle/augment_data.py": "a1bc8f6dbf92765dc8d36623352779a820a5efdddb56f98a2714fcb2ea1f8b23",
+    "bundle/provider_data.py": "989ac8739339fa9d82d55f29f10b0ec3f6a289cea74382c70e51f3cc43154b3c",
+    "bundle/models/cross_space_attention.py": "02bad770f1325ed4fe5f36b49dc830714e4cdabd5cc53591ec00ed9a87fb5666",
+    "bundle/models/csa_diagnostics.py": "9e0ef882d5dfbc0635e4646abb012fdfd2b63972a714fe95db94fd9c402b4d57",
+    "bundle/models/FECNet.py": "4cc18ec8ccdb3c4252125a8e4a2f5053032e65d99f40cd0d368821a894b4f184",
+    "bundle/models/global_token_readout.py": "0211d8666a50e23b4311f3c9f7dc2ded49ecc1197b38b5016809ff1f264208a0",
+    "bundle/models/local_remote_grouper.py": "ae8442364c6a9ae4c5885e287befdc919c1f52e0090b566afdae9e5afd7b891a",
+    "bundle/models/local_remote_grouper_v2.py": "f2316d806dd7d951cedc78176e02cec970727fd0d49537efc623718c240cef9c",
+    "bundle/models/modules.py": "335d54d5938e538321d74a32f6cbd542097978ee04f0c4cadea9f9415245cb4f",
+    "bundle/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bundle/tools/extract_preds.py": "91cd64bdd8d8d732c9ba9f836015d72dd4f06bb6a8526664cf3687197505e87c",
+    "bundle/tools/train_frequency_ncaltech.py": "3e872d93b5bcd888b11aca3ec47e8fbaffbaf01cb8794e3b354362e3332ee48f"
+  }
+}

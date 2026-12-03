@@ -1,0 +1,21 @@
+{
+  "variant": "fractional",
+  "passed": true,
+  "exit_code": 0,
+  "tests_run": 30,
+  "elapsed_seconds": 11.171647399999983,
+  "python": "D:\\Pyhton\\python.exe",
+  "command": [
+    "D:\\Pyhton\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-p",
+    "test*.py",
+    "-v"
+  ],
+  "gpu_smoke": "pending",
+  "accuracy": "pending"
+}

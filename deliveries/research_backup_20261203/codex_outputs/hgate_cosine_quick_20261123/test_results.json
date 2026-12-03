@@ -1,0 +1,13 @@
+{
+  "cpu_tests": 6,
+  "cpu_tests_passed": 6,
+  "py_compile_passed": 20,
+  "snapshot_hashes_verified": 13,
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "gpu_training_started": false,
+  "limitations": [
+    "CPU smoke uses reduced point counts; 10240-point GPU memory/runtime unverified",
+    "Historical 66.06% checkpoint and Namespace not recovered",
+    "Full dataset files not checked on remote server"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "hypothesis": "sorted categories; t in [0,300ms), quantized 10ms; pixel /240,/180",
+  "records": 4530,
+  "unique": 4530,
+  "missing": 0,
+  "multiple": 0,
+  "matched_points": 46387200,
+  "ambiguous_points": 10018184,
+  "cross_split_members": [],
+  "time_denominators": {
+    "29": 4530
+  },
+  "seconds": 187.079000000027,
+  "microsecond_indices_recovered": false,
+  "candidate_search_scope": "all raw files within the label-matched category",
+  "source_sha256": {
+    "train": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+    "test": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f"
+  },
+  "raw_archive_sha256": "c70d387facd67f38f04a6f0afc4b1181416f2610cb924afa1f16fed99f7ebb9f",
+  "unique_raw_members": 4530,
+  "ambiguous_point_fraction": 0.21596871550772626,
+  "records_with_ambiguous_points": 4530
+}

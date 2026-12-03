@@ -1,0 +1,30 @@
+"""第二批单路组件：作者算子、稠密参考、边界和真实网络续训验收。"""
+from __future__ import annotations
+
+import ast
+import copy
+from functools import partial
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+from components import GatedConvBlock, GeometryAggregation, SmoothedGrouper, component_diagnostics
+from graph_smoothing import graph_smoothing_indices, _compute_A_D
+from run import make_model, model_loss, rng_state, restore_rng, ema_update, source_identity
+
+ROOT = Path(__file__).resolve().parent
+VARIANTS = ('graphsmooth', 'geoprime', 'gatedconv')
+torch.set_num_threads(2)
+
+
+def points(batch: int = 2, count: int = 128) -> torch.Tensor:
+    """生成合法t/x/y/p；仅测试接口，不作为分类效果证据。"""
+    x = torch.rand(batch, 4, count)
+    x[:, 3] = (x[:, 3] > .5).float() * 2 - 1
+    return x
+
+

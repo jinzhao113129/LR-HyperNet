@@ -1,0 +1,98 @@
+{
+  "hypangle": {
+    "job": "hypangle",
+    "sources": "a4245470f9efb9d30164d0bec0c4be2372e1039e478c9507e60f6842f9187b74",
+    "data": {
+      "train": {
+        "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+        "count": 3596
+      },
+      "test": {
+        "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+        "count": 934
+      }
+    },
+    "batch": 8,
+    "seed": 42,
+    "epochs": 100,
+    "patience": 15,
+    "augment": 3,
+    "ema": 0.999,
+    "accum": 4,
+    "architecture": {
+      "component": "hypangle",
+      "snn": false,
+      "hgate": false,
+      "csa": false,
+      "g16": false,
+      "external_pretraining": false,
+      "fft": "both preserved",
+      "specification": "f489cd4147844733ce820108d847ca0950957c211e599f589f2b6e2bc5fb3ac8",
+      "loss": "unchanged smoothed CE eps0.2"
+    }
+  },
+  "dualnorm": {
+    "job": "dualnorm",
+    "sources": "29a0c6d989627d6cff4a22554af9cba6f860bbd13c317802d7ea6a0ae0ace8ef",
+    "data": {
+      "train": {
+        "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+        "count": 3596
+      },
+      "test": {
+        "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+        "count": 934
+      }
+    },
+    "batch": 8,
+    "seed": 42,
+    "epochs": 100,
+    "patience": 15,
+    "augment": 3,
+    "ema": 0.999,
+    "accum": 4,
+    "architecture": {
+      "component": "dualnorm",
+      "snn": false,
+      "hgate": false,
+      "csa": false,
+      "g16": false,
+      "external_pretraining": false,
+      "fft": "both preserved",
+      "specification": "f489cd4147844733ce820108d847ca0950957c211e599f589f2b6e2bc5fb3ac8",
+      "loss": "unchanged smoothed CE eps0.2"
+    }
+  },
+  "pointmil": {
+    "job": "pointmil",
+    "sources": "97fe16f0f6a4ccb5fccc779512c8870a682541141c2c5941b61d8f9b0cffc5b0",
+    "data": {
+      "train": {
+        "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+        "count": 3596
+      },
+      "test": {
+        "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+        "count": 934
+      }
+    },
+    "batch": 8,
+    "seed": 42,
+    "epochs": 100,
+    "patience": 15,
+    "augment": 3,
+    "ema": 0.999,
+    "accum": 4,
+    "architecture": {
+      "component": "pointmil",
+      "snn": false,
+      "hgate": false,
+      "csa": false,
+      "g16": false,
+      "external_pretraining": false,
+      "fft": "both preserved",
+      "specification": "f489cd4147844733ce820108d847ca0950957c211e599f589f2b6e2bc5fb3ac8",
+      "loss": "unchanged smoothed CE eps0.2"
+    }
+  }
+}

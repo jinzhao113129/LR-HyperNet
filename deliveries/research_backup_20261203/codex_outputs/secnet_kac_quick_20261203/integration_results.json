@@ -1,0 +1,23 @@
+{
+  "kac": {
+    "finite_five_steps": true,
+    "new_gradients": {
+      "classifier.5.coefficients.weight": 8.727872848510742
+    },
+    "strict_reload_bitwise": true
+  },
+  "hypcon": {
+    "finite_five_steps": true,
+    "new_gradients": {
+      "projection.weight": 0.2972796857357025
+    },
+    "strict_reload_bitwise": true
+  },
+  "xca": {
+    "finite_five_steps": true,
+    "new_gradients": {
+      "conv_list.2.1.qkv.weight": 0.0015683543169870973
+    },
+    "strict_reload_bitwise": true
+  }
+}

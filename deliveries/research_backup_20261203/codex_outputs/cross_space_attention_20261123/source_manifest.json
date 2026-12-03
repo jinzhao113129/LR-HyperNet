@@ -1,0 +1,32 @@
+{
+  "augment_data.py": {
+    "sha256": "a1bc8f6dbf92765dc8d36623352779a820a5efdddb56f98a2714fcb2ea1f8b23"
+  },
+  "models/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "models/cross_space_attention.py": {
+    "sha256": "2451f4552f122a01b70d5b95c0a41da1d6954a029bbe7c82209e4ee27ec8b6d3"
+  },
+  "models/FECNet.py": {
+    "sha256": "69826a07ef575df95b918425b4c622ac42deb05adbed1df1160507502f2a4648"
+  },
+  "models/local_remote_grouper.py": {
+    "sha256": "ae8442364c6a9ae4c5885e287befdc919c1f52e0090b566afdae9e5afd7b891a"
+  },
+  "models/local_remote_grouper_v2.py": {
+    "sha256": "f2316d806dd7d951cedc78176e02cec970727fd0d49537efc623718c240cef9c"
+  },
+  "models/modules.py": {
+    "sha256": "335d54d5938e538321d74a32f6cbd542097978ee04f0c4cadea9f9415245cb4f"
+  },
+  "provider_data.py": {
+    "sha256": "989ac8739339fa9d82d55f29f10b0ec3f6a289cea74382c70e51f3cc43154b3c"
+  },
+  "tools/extract_preds.py": {
+    "sha256": "7fa078f517ed60a841c8ccd8b4f10ce1567b0890530190b5c89744af3efb80a9"
+  },
+  "tools/train_frequency_ncaltech.py": {
+    "sha256": "b40e0c0622847f24ea0c12ddd550f9f679d7ab6a09a4c5279aa966f193976cc5"
+  }
+}

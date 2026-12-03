@@ -1,0 +1,109 @@
+{
+  "status": "blocked_pending_exact_provenance",
+  "splits": {
+    "train": {
+      "shape": [
+        3596,
+        10240,
+        4
+      ],
+      "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+      "unique_marks": 3596,
+      "first_row_unique_times": 30,
+      "first_times": [
+        0.0,
+        0.03448275849223137,
+        0.06896551698446274,
+        0.1034482792019844,
+        0.13793103396892548,
+        0.17241379618644714,
+        0.2068965584039688,
+        0.24137930572032928,
+        0.27586206793785095,
+        0.3103448152542114,
+        0.3448275923728943,
+        0.37931033968925476
+      ],
+      "grid_29_max_error": 9.5367431640625e-07
+    },
+    "test": {
+      "shape": [
+        934,
+        10240,
+        4
+      ],
+      "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+      "unique_marks": 934,
+      "first_row_unique_times": 30,
+      "first_times": [
+        0.0,
+        0.03448275849223137,
+        0.06896551698446274,
+        0.1034482792019844,
+        0.13793103396892548,
+        0.17241379618644714,
+        0.2068965584039688,
+        0.24137930572032928,
+        0.27586206793785095,
+        0.3103448152542114,
+        0.3448275923728943,
+        0.37931033968925476
+      ],
+      "grid_29_max_error": 9.5367431640625e-07
+    }
+  },
+  "first_record_probe": {
+    "category_hypothesis": "airplanes",
+    "tested_members": 800,
+    "windows_hypothesis": "35/135/235ms, 30ms, quantized 1ms",
+    "best_candidates": [
+      {
+        "begin_ms": 135,
+        "matched": 413,
+        "total": 10240,
+        "ambiguous": 5,
+        "max_multiplicity": 4,
+        "member": "Caltech101/airplanes/image_0116.bin"
+      },
+      {
+        "begin_ms": 35,
+        "matched": 382,
+        "total": 10240,
+        "ambiguous": 8,
+        "max_multiplicity": 2,
+        "member": "Caltech101/airplanes/image_0116.bin"
+      },
+      {
+        "begin_ms": 135,
+        "matched": 374,
+        "total": 10240,
+        "ambiguous": 6,
+        "max_multiplicity": 2,
+        "member": "Caltech101/airplanes/image_0079.bin"
+      },
+      {
+        "begin_ms": 135,
+        "matched": 362,
+        "total": 10240,
+        "ambiguous": 18,
+        "max_multiplicity": 3,
+        "member": "Caltech101/airplanes/image_0217.bin"
+      },
+      {
+        "begin_ms": 135,
+        "matched": 340,
+        "total": 10240,
+        "ambiguous": 5,
+        "max_multiplicity": 2,
+        "member": "Caltech101/airplanes/image_0755.bin"
+      }
+    ],
+    "mapping_verified": false
+  },
+  "raw_archive_sha256": "c70d387facd67f38f04a6f0afc4b1181416f2610cb924afa1f16fed99f7ebb9f",
+  "blockers": [
+    "缺少逐记录原始成员、精确窗口与原始事件索引清单",
+    "H5量化时间无法直接反推微秒历史；一对多匹配不得任意取首项",
+    "300ms单窗说法尚未由此数据证实；本工具只检验30ms候选假设"
+  ]
+}

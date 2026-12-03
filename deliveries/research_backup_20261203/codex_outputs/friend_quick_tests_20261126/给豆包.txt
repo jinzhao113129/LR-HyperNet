@@ -1,0 +1,6 @@
+【背景】用户确认准备给朋友的三项轻量快测：尾部token注意力、SECNet＋IMP机制SNN双分支、基础SECNet只换Muon。不是IMP单路，也不是token＋Muon。
+【我做完了】三个包已分别放在D:\UserData\Desktop\学习\进组\codex_outputs\friend_quick_tests_20261126\，编号01/02/03，均有README、源码/数据SHA、启动脚本、20项CPU测试。实际入口是新run.py，不调用旧trainer。
+【请审查】重点看common/run.py训练/恢复，common/imp_branch.py的事件数分段与每batch膜电位重置，common/muon_optimizer.py的Conv1d展平及FFT/输入/输出层AdamW分组。只读审查，有问题另列，不改三个准备包或在跑任务。
+【已知问题】GPU五步10240点冒烟、双分支显存与吞吐、真实GPU续训仍待朋友机器验收。SNN是纯Torch机制适配，不是原论文87.86%复现；128网格、16步融合及项目eps0.2均已写明。新runner保留快测配方，但不声称与历史训练器逐步完全相同，历史成绩不能直接视为匹配对照。
+【测试情况】14项新增CPU＋6项已有读出测试通过；缩小点数的真实SECNet双路前反向通过；三包轻量H5全量值域/SHA检查通过。没有运行任何GPU或提交训练，没有改生产代码、TORE、CSA或历史checkpoint。
+【交接点】本轮先交准备包；朋友按README先冒烟、再训练。不要把待验收写成已通过。尚未请求更新飞书，先不要自行写飞书。

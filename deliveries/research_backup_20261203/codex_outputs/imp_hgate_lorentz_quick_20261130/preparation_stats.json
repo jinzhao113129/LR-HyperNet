@@ -1,0 +1,12 @@
+{
+  "parameters": 1739623,
+  "original_parameters": 1925849,
+  "replacement_parameters": 108884,
+  "stage": 2,
+  "hidden": 64,
+  "heads": 4,
+  "curvature": 0.4,
+  "gpu_smoke": "NOT RUN",
+  "training": "NOT RUN",
+  "parameter_delta": -186226
+}

@@ -1,0 +1,14 @@
+{
+  "imp_hgate_lorentz_quick_20261130": {
+    "syntax": 23,
+    "source_sha": "passed",
+    "zip_crc_and_sha": "passed",
+    "data_weights_credentials": "not packaged"
+  },
+  "imp_dual_full_20261130": {
+    "syntax": 27,
+    "source_sha": "passed",
+    "zip_crc_and_sha": "passed",
+    "data_weights_credentials": "not packaged"
+  }
+}

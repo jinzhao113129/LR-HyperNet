@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "tests_run": 34,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 9.33436310000252,
+  "gpu_smoke": "NOT RUN",
+  "training": "NOT RUN"
+}

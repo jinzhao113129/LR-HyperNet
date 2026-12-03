@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "tests": 8,
+  "failures": 0,
+  "errors": 0,
+  "full_size_gpu": "NOT RUN",
+  "multi_gpu": "NOT RUN",
+  "training": "NOT RUN"
+}

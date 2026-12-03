@@ -1,0 +1,6 @@
+{
+  "official_commit": "ed38258a19954881e810a6727f40e75f4f3de523",
+  "official_batch_split_max_angle_difference": 0.49028587341308594,
+  "adaptation_batch_split_max_cosine_difference": 8.940696716308594e-08,
+  "claim_scope": "Only this vector-angle implementation and input; no retraining or inference about full-paper results."
+}

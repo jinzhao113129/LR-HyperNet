@@ -1,0 +1,9 @@
+第六批准备状态（2026-12-03）
+目标：三个独立SECNet单路快测，其中两个双曲；尚未完成交付，未启动训练。
+候选：LResNet双曲残差融合、ILNN启发双曲归一化、MogaNet通道重分配。
+源码版本见source_inventory.json，reference为冻结官方参考，不能覆盖已有包。
+已核实的风险：
+1. SECNet最后conv_list里的Linear2Layer确实有net2(net1(x))+x，可以仅替换该相加而保留两段FFT。应审计指数映射、质心和log回映射的平坦极限与输出尺度，不能把平均造成的幅值减半误归因于双曲。
+2. ILNN论文写Fréchet平方距离方差，但公开GyroBNH.forward使用centroid、logmap、transp0back后范数均值；normalization再开方。代码与论文统计量存在口径差异。下一步须冻结选择并明确借鉴边界，不得直接宣称原模块复现。
+3. MogaNet应只迁移通道重分配，不将二维空洞卷积直接用在无规则事件点索引上。尚需核对其CA公式与FDConv/MambaOut的差异。
+下一步：读GyroBNH归一化与几何算子，完成独立公式参考和梯度检查，再生成三个完整运行副本、CPU验证及打包。现有第三/四/五批及全量训练均未改。

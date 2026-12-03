@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "job": "gyronorm",
+  "source_manifest_sha256": "6b6c348ddf0f76361ce90c563cf0086cd58cc0c7b339ad5fb2dc347a3316c011",
+  "data": {
+    "train": {
+      "sha256": "a8c52be42dd426b9b31985969922e55f8f26af7a8774d68a7a1fc880c4385495",
+      "count": 3596
+    },
+    "test": {
+      "sha256": "955843abb7e34586baabf894f4a4956351e0cd1ebb4bc29bf29bc6bccd58883f",
+      "count": 934
+    }
+  },
+  "shape": [
+    1,
+    101
+  ],
+  "finite": true,
+  "seconds": 2.8546464000246488,
+  "parameters": 1925310,
+  "diagnostics": {
+    "bn_local_list.2": 1.0
+  },
+  "gpu_tested": false,
+  "training_started": false
+}

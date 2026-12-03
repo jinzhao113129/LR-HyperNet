@@ -1,0 +1,35 @@
+[
+  {
+    "repo": "AGENT9717/PointCRA",
+    "commit": "89160010911f840f142057bf1eca72eaa8cba0a8",
+    "path": "PointNext/model/backbone/pointnext_ctwc.py",
+    "file": "pointcra.py",
+    "sha256": "6bc390663fa009149b380314bde91fa652467a7c777ecfaf3ca67466c25983b5"
+  },
+  {
+    "repo": "Linwei-Chen/FDConv",
+    "commit": "bf7a33d4f39ac7ea8172158f5628107fcaaba469",
+    "path": "FDConv_detection/mmdet_custom/FDConv.py",
+    "file": "fdconv.py",
+    "sha256": "6bdb6733de869ed8a334528d2b037b87c121542f84d43c741dec6d8f813d04d0"
+  },
+  {
+    "repo": "AGENT9717/PointCRA",
+    "commit": "89160010911f840f142057bf1eca72eaa8cba0a8",
+    "path": "PointNext/lib/la_ctwc_b11_f.cu",
+    "file": "pointcra_kernel.cu",
+    "sha256": "b3d174537f8905d820e1427c4397039bfb98cb44ae310b1b43572072ae32d636"
+  },
+  {
+    "repo": "AGENT9717/PointCRA",
+    "commit": "89160010911f840f142057bf1eca72eaa8cba0a8",
+    "path": "PointNext/lib/__init__.py",
+    "file": "pointcra_lib.py",
+    "sha256": "eb50731156a6971e64a3aff2abc606ebc380b3c8dbd6e3e1c9bab8e29d8814b5"
+  },
+  {
+    "paper": "PHP",
+    "url": "https://bmvc2025.bmva.org/proceedings/381/",
+    "method": "paper Eq1-8 independent implementation; no confirmed official code"
+  }
+]

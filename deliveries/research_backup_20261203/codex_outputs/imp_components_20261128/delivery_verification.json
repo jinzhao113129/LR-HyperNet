@@ -1,0 +1,41 @@
+[
+  {
+    "variant": "tdm",
+    "zip": "D:\\UserData\\Desktop\\\u5b66\u4e60\\\u8fdb\u7ec4\\codex_outputs\\imp_tdm_quick_20261128.zip",
+    "bytes": 186998,
+    "sha256": "6b31702f63bd2b4e64d1b9e6eb85051a5af7310df87b3ae34c67029b8f4ddf49",
+    "cpu_tests": 30,
+    "syntax_files": 24,
+    "unchanged_baseline_files": 14,
+    "source_manifest_verified": true,
+    "zip_crc_passed": true,
+    "gpu_smoke": "pending",
+    "accuracy": "pending"
+  },
+  {
+    "variant": "fractional",
+    "zip": "D:\\UserData\\Desktop\\\u5b66\u4e60\\\u8fdb\u7ec4\\codex_outputs\\imp_fractional_quick_20261128.zip",
+    "bytes": 187751,
+    "sha256": "e82e1fe4eab9565adf4a6b51bfff2f39426462b3e3ab84802d15e159a0c9b811",
+    "cpu_tests": 30,
+    "syntax_files": 24,
+    "unchanged_baseline_files": 14,
+    "source_manifest_verified": true,
+    "zip_crc_passed": true,
+    "gpu_smoke": "pending",
+    "accuracy": "pending"
+  },
+  {
+    "variant": "dsmpa",
+    "zip": "D:\\UserData\\Desktop\\\u5b66\u4e60\\\u8fdb\u7ec4\\codex_outputs\\imp_dsmpa_quick_20261128.zip",
+    "bytes": 187470,
+    "sha256": "f96d8612ee2cef344f7abe78ff9d0549385cc123cb30916df40e8354bbb7998f",
+    "cpu_tests": 30,
+    "syntax_files": 24,
+    "unchanged_baseline_files": 14,
+    "source_manifest_verified": true,
+    "zip_crc_passed": true,
+    "gpu_smoke": "pending",
+    "accuracy": "pending"
+  }
+]
